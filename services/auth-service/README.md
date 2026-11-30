@@ -15,6 +15,8 @@
 - `POST /auth/otp/resend`
 - `POST /auth/login`
 - `POST /auth/refresh`
+- `POST /auth/logout`
+- `GET /auth/verify` (used by the gateway `auth_request`)
 - `GET /users/me`
 - `PATCH /users/me`
 - `GET /users/:id`
