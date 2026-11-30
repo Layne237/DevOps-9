@@ -38,6 +38,7 @@ services:
       PORT: 3001
       SERVICE_NAME: auth-service
       DATABASE_URL: postgresql://${POSTGRES_USER:-agrolink}:${POSTGRES_PASSWORD:-agrolink}@postgres:5432/auth_db
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-staging-and-production}
 
   product-service:
     <<: *node-service
