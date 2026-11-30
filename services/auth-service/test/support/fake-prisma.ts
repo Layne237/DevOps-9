@@ -28,6 +28,15 @@ export interface FakeOtp {
   createdAt: Date;
 }
 
+export interface FakeRefreshToken {
+  id: string;
+  userId: string;
+  tokenHash: string;
+  expiresAt: Date;
+  revokedAt: Date | null;
+  createdAt: Date;
+}
+
 type Where = Record<string, unknown>;
 type Data = Record<string, unknown>;
 
@@ -55,6 +64,7 @@ function apply<T extends object>(row: T, data: Data): T {
 export class FakePrismaService {
   users: FakeUser[] = [];
   otps: FakeOtp[] = [];
+  refreshTokens: FakeRefreshToken[] = [];
 
   async $connect(): Promise<void> {}
   async $disconnect(): Promise<void> {}
@@ -65,6 +75,7 @@ export class FakePrismaService {
   reset(): void {
     this.users = [];
     this.otps = [];
+    this.refreshTokens = [];
   }
 
   user = {
@@ -119,6 +130,29 @@ export class FakePrismaService {
     updateMany: async ({ where, data }: { where: Where; data: Data }) => {
       const rows = this.otps.filter((o) => matches(o, where));
       rows.forEach((o) => apply(o, data));
+      return { count: rows.length };
+    },
+  };
+
+  refreshToken = {
+    create: async ({ data }: { data: Data }): Promise<FakeRefreshToken> => {
+      const row: FakeRefreshToken = {
+        id: randomUUID(),
+        revokedAt: null,
+        createdAt: new Date(),
+        ...(data as Partial<FakeRefreshToken>),
+      } as FakeRefreshToken;
+      this.refreshTokens.push(row);
+      return row;
+    },
+    findUnique: async ({ where, include }: { where: Where; include?: { user?: boolean } }) => {
+      const row = this.refreshTokens.find((r) => matches(r, where));
+      if (!row) return null;
+      return include?.user ? { ...row, user: this.users.find((u) => u.id === row.userId)! } : row;
+    },
+    updateMany: async ({ where, data }: { where: Where; data: Data }) => {
+      const rows = this.refreshTokens.filter((r) => matches(r, where));
+      rows.forEach((r) => apply(r, data));
       return { count: rows.length };
     },
   };

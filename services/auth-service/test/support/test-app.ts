@@ -1,4 +1,4 @@
-import { INestApplication } from '@nestjs/common';
+import { INestApplication, Type } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AppModule } from '../../src/app.module';
 import { configureApp } from '../../src/app.setup';
@@ -29,11 +29,14 @@ export interface TestApp {
   sms: RecordingSmsSender;
 }
 
-/** Full AppModule with an in-memory database and recorded SMS; no external services. */
-export async function createTestApp(): Promise<TestApp> {
+/**
+ * Full AppModule with an in-memory database and recorded SMS; no external services.
+ * `extraModules` lets a test mount its own controllers (e.g. a route protected by @Roles).
+ */
+export async function createTestApp(extraModules: Type<unknown>[] = []): Promise<TestApp> {
   const prisma = new FakePrismaService();
   const sms = new RecordingSmsSender();
-  const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+  const moduleRef = await Test.createTestingModule({ imports: [AppModule, ...extraModules] })
     .overrideProvider(PrismaService)
     .useValue(prisma)
     .overrideProvider(SmsSender)
