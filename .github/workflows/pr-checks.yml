@@ -16,8 +16,13 @@ jobs:
         env:
           HEAD: ${{ github.head_ref }}
           BASE: ${{ github.base_ref }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
-          if [ "$BASE" = "main" ] && { [ "$HEAD" = "develop" ] || [[ "$HEAD" == hotfix/* ]] || [[ "$HEAD" == release/* ]]; }; then
+          # Dependabot cannot choose its branch prefix; accept it only for its own PRs into develop.
+          if [ "$AUTHOR" = "dependabot[bot]" ] && [[ "$HEAD" == dependabot/* ]] && [ "$BASE" = "develop" ]; then
+            echo "Dependabot PR into develop: OK"; exit 0
+          fi
+          if [ "$BASE" = "main" ] &&{ [ "$HEAD" = "develop" ] || [[ "$HEAD" == hotfix/* ]] || [[ "$HEAD" == release/* ]]; }; then
             echo "Release/hotfix PR into main: OK"; exit 0
           fi
           if [[ ! "$HEAD" =~ ^(feature|fix|hotfix|chore|docs|ci|test|refactor)/(song|atanga|kegne)/[A-Za-z0-9._-]+$ ]]; then

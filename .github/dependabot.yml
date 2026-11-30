@@ -1,0 +1,70 @@
+# Dependabot: weekly dependency and base-image updates, as PRs into develop.
+# Titles follow Conventional Commits so pr-checks accepts them:
+#   ci(deps): ...     GitHub Actions
+#   chore(deps): ...  npm, pip, Docker base images
+# Minor and patch updates are grouped (one PR per folder) to keep the noise low;
+# major updates come one by one because they can break the code.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Africa/Douala }
+    labels: [song, ci, dependencies]
+    commit-message: { prefix: ci, include: scope }
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directories:
+      - /frontend
+      - /services/auth-service
+      - /services/admin-service
+      - /services/product-service
+      - /services/ussd-service
+      - /services/order-service
+      - /services/notification-service
+      - /services/feedback-service
+    target-branch: develop
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Africa/Douala }
+    labels: [dependencies]
+    commit-message: { prefix: chore, include: scope }
+    open-pull-requests-limit: 10
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Prisma 7 needs driver adapters and a new client setup: upgrade on purpose, not by bot.
+      - dependency-name: prisma
+        update-types: [version-update:semver-major]
+      - dependency-name: "@prisma/client"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: pip
+    directory: /services/ocr-service
+    target-branch: develop
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Africa/Douala }
+    labels: [dependencies]
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      pip-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directories:
+      - /frontend
+      - /services/api-gateway
+      - /services/auth-service
+      - /services/admin-service
+      - /services/product-service
+      - /services/ocr-service
+      - /services/ussd-service
+      - /services/order-service
+      - /services/notification-service
+      - /services/feedback-service
+    target-branch: develop
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Africa/Douala }
+    labels: [dependencies]
+    commit-message: { prefix: chore, include: scope }
