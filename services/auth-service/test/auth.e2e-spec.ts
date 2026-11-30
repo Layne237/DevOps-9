@@ -76,4 +76,27 @@ describe('Auth (e2e)', () => {
       expect(res.body.error.message).toContain('verified should not exist');
     });
   });
+
+  describe('POST /auth/otp/verify', () => {
+    it('200 verifies the account with the code sent by SMS', async () => {
+      await http().post('/auth/register').send(validBody).expect(201);
+      const res = await http()
+        .post('/auth/otp/verify')
+        .send({ phone: PHONE, code: t.sms.lastCode(PHONE) })
+        .expect(200);
+      expect(res.body).toEqual({ userId: expect.any(String), phone: PHONE, verified: true });
+      expect(t.prisma.users[0].verified).toBe(true);
+      expect(t.prisma.otps[0].consumedAt).toBeInstanceOf(Date);
+    });
+  });
+
+  describe('POST /auth/otp/resend', () => {
+    it('200 sends a new code once the cooldown is over', async () => {
+      await http().post('/auth/register').send(validBody).expect(201);
+      t.prisma.otps[0].createdAt = new Date(Date.now() - 61_000);
+      const res = await http().post('/auth/otp/resend').send({ phone: PHONE }).expect(200);
+      expect(res.body).toEqual({ phone: PHONE, expiresInSeconds: 300 });
+      expect(t.sms.sent).toHaveLength(2);
+    });
+  });
 });

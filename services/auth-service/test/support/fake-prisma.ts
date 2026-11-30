@@ -32,7 +32,12 @@ type Where = Record<string, unknown>;
 type Data = Record<string, unknown>;
 
 function matches(row: object, where: Where = {}): boolean {
-  return Object.entries(where).every(([k, v]) => (row as Record<string, unknown>)[k] === v);
+  return Object.entries(where).every(([k, v]) => {
+    const value = (row as Record<string, unknown>)[k];
+    if (v && typeof v === 'object' && 'lt' in v)
+      return (value as number) < (v as { lt: number }).lt;
+    return value === v;
+  });
 }
 
 function apply<T extends object>(row: T, data: Data): T {
