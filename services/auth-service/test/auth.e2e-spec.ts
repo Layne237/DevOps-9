@@ -88,6 +88,56 @@ describe('Auth (e2e)', () => {
       expect(t.prisma.users[0].verified).toBe(true);
       expect(t.prisma.otps[0].consumedAt).toBeInstanceOf(Date);
     });
+
+    it('400 OTP_INVALID on a wrong code', async () => {
+      await http().post('/auth/register').send(validBody).expect(201);
+      const wrong = t.sms.lastCode(PHONE) === '000000' ? '111111' : '000000';
+      const res = await http()
+        .post('/auth/otp/verify')
+        .send({ phone: PHONE, code: wrong })
+        .expect(400);
+      expect(res.body.error.code).toBe('OTP_INVALID');
+      expect(t.prisma.otps[0].attempts).toBe(1);
+      expect(t.prisma.users[0].verified).toBe(false);
+    });
+
+    it('400 OTP_EXPIRED after 5 minutes', async () => {
+      await http().post('/auth/register').send(validBody).expect(201);
+      t.prisma.otps[0].expiresAt = new Date(Date.now() - 1000);
+      const res = await http()
+        .post('/auth/otp/verify')
+        .send({ phone: PHONE, code: t.sms.lastCode(PHONE) })
+        .expect(400);
+      expect(res.body.error.code).toBe('OTP_EXPIRED');
+    });
+
+    it('429 after 5 wrong attempts, even with the right code', async () => {
+      await http().post('/auth/register').send(validBody).expect(201);
+      const code = t.sms.lastCode(PHONE);
+      const wrong = code === '000000' ? '111111' : '000000';
+      for (let i = 0; i < 5; i++) {
+        await http().post('/auth/otp/verify').send({ phone: PHONE, code: wrong }).expect(400);
+      }
+      const res = await http().post('/auth/otp/verify').send({ phone: PHONE, code }).expect(429);
+      expect(res.body.error.code).toBe('OTP_TOO_MANY_ATTEMPTS');
+      expect(t.prisma.users[0].verified).toBe(false);
+    });
+
+    it('refuses a code that was already used', async () => {
+      await http().post('/auth/register').send(validBody).expect(201);
+      const code = t.sms.lastCode(PHONE);
+      await http().post('/auth/otp/verify').send({ phone: PHONE, code }).expect(200);
+      const res = await http().post('/auth/otp/verify').send({ phone: PHONE, code }).expect(409);
+      expect(res.body.error.code).toBe('ALREADY_VERIFIED');
+    });
+
+    it('400 when the code is not 6 digits', async () => {
+      const res = await http()
+        .post('/auth/otp/verify')
+        .send({ phone: PHONE, code: '12ab' })
+        .expect(400);
+      expect(res.body.error.message).toContain('code must be 6 digits');
+    });
   });
 
   describe('POST /auth/otp/resend', () => {
@@ -97,6 +147,29 @@ describe('Auth (e2e)', () => {
       const res = await http().post('/auth/otp/resend').send({ phone: PHONE }).expect(200);
       expect(res.body).toEqual({ phone: PHONE, expiresInSeconds: 300 });
       expect(t.sms.sent).toHaveLength(2);
+    });
+
+    it('only the newest code works after a resend', async () => {
+      await http().post('/auth/register').send(validBody).expect(201);
+      const oldCode = t.sms.lastCode(PHONE);
+      t.prisma.otps[0].createdAt = new Date(Date.now() - 61_000);
+      await http().post('/auth/otp/resend').send({ phone: PHONE }).expect(200);
+      const newCode = t.sms.lastCode(PHONE);
+      if (oldCode !== newCode) {
+        await http().post('/auth/otp/verify').send({ phone: PHONE, code: oldCode }).expect(400);
+      }
+      await http().post('/auth/otp/verify').send({ phone: PHONE, code: newCode }).expect(200);
+    });
+
+    it('429 when asked again within 60 seconds', async () => {
+      await http().post('/auth/register').send(validBody).expect(201);
+      const res = await http().post('/auth/otp/resend').send({ phone: PHONE }).expect(429);
+      expect(res.body.error.code).toBe('OTP_RESEND_TOO_SOON');
+    });
+
+    it('404 for an unknown phone', async () => {
+      const res = await http().post('/auth/otp/resend').send({ phone: PHONE }).expect(404);
+      expect(res.body.error.code).toBe('USER_NOT_FOUND');
     });
   });
 });
