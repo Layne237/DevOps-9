@@ -12,6 +12,7 @@
 ## Endpoints to build
 - `POST /auth/register`
 - `POST /auth/otp/verify`
+- `POST /auth/otp/resend`
 - `POST /auth/login`
 - `POST /auth/refresh`
 - `GET /users/me`

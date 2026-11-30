@@ -9,7 +9,7 @@ Exchange: `agrolink.events` (type `topic`). Routing key = event name. Each consu
 
 | Event | Producer | Consumers | `data` |
 |---|---|---|---|
-| `user.registered` | auth-service | notification (welcome SMS), admin | `userId, role, phone, town, language` |
+| `user.registered` | auth-service (when the OTP is verified) | notification (welcome SMS), admin | `userId, role` (`SELLER`\|`BUYER`), `phone` (E.164), `town, language` (`EN`\|`FR`) |
 | `user.verified` | auth-service | admin | `userId, verifiedBy` |
 | `user.suspended` | auth-service | admin, product (pause listings) | `userId, reason` |
 | `product.published` | product-service | admin | `productId, sellerId, crop, unit, priceFcfa, town` |
