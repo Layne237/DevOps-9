@@ -1,0 +1,62 @@
+// auth-service database (auth_db). No other service reads this database directly.
+
+generator client {
+  provider      = "prisma-client-js"
+  // native = dev machine / CI runner, linux-musl-openssl-3.0.x = node:22-alpine Docker image
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SELLER
+  BUYER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum Language {
+  EN
+  FR
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  /// E.164, Cameroon only: +237 followed by 9 digits
+  phone        String     @unique
+  fullName     String
+  role         Role
+  town         String
+  /// Preferred language for SMS and UI (published in user.registered)
+  language     Language   @default(FR)
+  passwordHash String
+  verified     Boolean    @default(false)
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  otpCodes     OtpCode[]
+
+  @@map("users")
+}
+
+model OtpCode {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// bcrypt hash of the 6-digit code; the clear code is never stored
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@map("otp_codes")
+}
