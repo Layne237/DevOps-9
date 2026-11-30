@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#707a6f","on-error":"#ffffff","primary-fixed":"#a6f4b6","on-tertiary-fixed":"#00210d","surface-variant":"#dfe4df","error-container":"#ffdad6","on-surface":"#181d1a","on-secondary-fixed-variant":"#604100","on-secondary":"#ffffff","on-tertiary":"#ffffff","inverse-surface":"#2c322e","inverse-primary":"#8bd79b","on-primary-fixed-variant":"#005227","outline-variant":"#bfc9bd","secondary-fixed-dim":"#ffba3b","on-primary":"#ffffff","primary":"#005226","surface-dim":"#d7dbd6","tertiary-fixed":"#8df9ac","secondary":"#7f5700","surface-container-highest":"#dfe4df","tertiary-container":"#006c37","on-tertiary-fixed-variant":"#005229","surface":"#f6fbf5","secondary-fixed":"#ffdead","on-tertiary-container":"#81eda1","on-background":"#181d1a","surface-container":"#ebefea","on-primary-container":"#9ce9ab","surface-container-lowest":"#ffffff","error":"#ba1a1a","surface-tint":"#1f6c3b","inverse-on-surface":"#edf2ed","tertiary":"#005128","on-surface-variant":"#404940","on-secondary-container":"#6a4800","primary-container":"#1e6b3a","background":"#f6fbf5","on-primary-fixed":"#00210c","secondary-container":"#feb316","tertiary-fixed-dim":"#71dc92","surface-bright":"#f6fbf5","on-error-container":"#93000a","surface-container-high":"#e5e9e4","on-secondary-fixed":"#281900","primary-fixed-dim":"#8bd79b","surface-container-low":"#f0f5f0"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-mobile":"0.75rem","space-lg":"1rem","space-md":"0.75rem","gutter":"1rem","space-sm":"0.5rem","space-xl":"1.5rem","margin-desktop":"2rem","space-xs":"0.25rem","margin":"1rem"},fontFamily:{"title-lg":["Inter"],"price-display":["Epilogue"],"headline-md":["Epilogue"],"title-md":["Inter"],"body-lg":["Inter"],"display-lg":["Epilogue"],"display-lg-mobile":["Epilogue"],"headline-sm":["Epilogue"],"label-md":["Inter"],"label-sm":["Inter"],"label-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Epilogue"]},fontSize:{"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"price-display":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-lg":["17px",{"lineHeight":"26px","fontWeight":"400"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"display-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"label-md":["14px",{"lineHeight":"18px","fontWeight":"500"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"label-lg":["15px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-3"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline-md text-headline-md">A</div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight">AgroLink CM</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Ops Administration</span></div></div><div class="px-3 py-2 bg-surface-container rounded-xl flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-medium">AgriGrid Node CMR</span></div><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded-full font-bold">99.8% OK</span></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary font-bold rounded-xl shadow-[0_4px_12px_rgba(30,107,58,0.08)]"><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">space_dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="users" href="#"><span class="material-symbols-outlined text-[22px]">group</span><span>Users</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="listings" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span>Listings</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">local_shipping</span><span>Orders</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="reviews" href="#"><span class="material-symbols-outlined text-[22px]">rate_review</span><span>Reviews</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="reports" href="#"><span class="material-symbols-outlined text-[22px]">analytics</span><span>Reports</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="settings" href="#"><span class="material-symbols-outlined text-[22px]">tune</span><span>Settings</span></a></nav></div><div class="flex flex-col gap-3 px-2"><div class="p-3 bg-surface rounded-xl flex items-center justify-between shadow-[0_1px_3px_rgba(31,36,33,0.05)]"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">payments</span><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Settlement Pool</span><span class="font-title-md text-title-md text-on-surface">FCFA 48.2M</span></div></div><span class="material-symbols-outlined text-primary text-[18px]">verified</span></div><div class="flex items-center justify-between text-on-surface-variant px-2"><span class="font-label-sm text-label-sm">Version 2.4.0 (CMR)</span><span class="font-label-sm text-label-sm text-primary font-semibold">Prod Rail</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-6"><div class="flex items-center bg-surface-container rounded-xl px-3 py-1.5 gap-2"><span class="material-symbols-outlined text-primary text-[20px]">pin_drop</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Hub:</span><select class="bg-transparent font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer"><option value="all">All Cameroon Hubs</option><option value="douala">Douala (Littoral)</option><option value="yaounde">Yaoundé (Centre)</option><option value="bafoussam">Bafoussam (West)</option><option value="foumbot">Foumbot (Agri Basin)</option></select></div><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[20px]">search</span><input class="w-96 pl-10 pr-4 py-2 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Search farmer, buyer, FCFA escrow, crop SKU..." type="text"/></div></div><div class="flex items-center gap-4"><div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">API Gateway:</span><span class="font-label-sm text-label-sm text-primary font-bold">Nominal</span></div><div class="relative flex items-center justify-center"><button class="w-10 h-10 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-colors relative" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button></div><div class="flex items-center gap-3 pl-3"><div class="flex flex-col text-right"><span class="font-label-md text-label-md text-on-surface font-bold">Dr. E. Mbarga</span><span class="font-label-sm text-label-sm text-on-surface-variant">Super Administrator</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 px-margin-desktop bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Breadcrumb & Live Context Bar -->
+<div class="flex items-center justify-between pb-4 pt-2">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Administration</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">KYC &amp; User Registry</span>
+<span class="ml-3 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+        Sync: MINADER Douala Registry Live
+      </span>
+</div>
+<div class="flex items-center gap-2">
+<div class="bg-surface-container-high px-2.5 py-1 rounded-full flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary">signal_cellular_alt</span>
+<span class="font-label-sm text-label-sm">USSD Gateway CMR: <strong class="text-primary font-bold">Online (*141#)</strong></span>
+</div>
+<div class="bg-surface-container-high px-2.5 py-1 rounded-full flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>GMT+1 (Cameroon Time)</span>
+</div>
+</div>
+</div>
+<!-- Page Title & Primary Actions Area -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">Users Management &amp; KYC</h1>
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-2.5 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider font-bold">Registry v2.4</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Manage farmers, wholesale buyers, field OCR agents, and cooperative accreditations across Cameroon hubs.
+        <span class="text-outline">/ Gestion des utilisateurs, producteurs et acheteurs en gros.</span>
+</p>
+</div>
+<div class="flex items-center gap-3 self-start md:self-auto flex-shrink-0">
+<button class="h-12 px-4 rounded-xl bg-surface-container-lowest text-primary font-label-lg text-label-lg flex items-center gap-2 hover:bg-surface-container transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Export Users CSV</span>
+</button>
+<button class="h-12 px-5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-2 hover:bg-tertiary transition-colors shadow-[0_4px_12px_rgba(30,107,58,0.15)]" type="button">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>+ Register Manual User / Coop</span>
+</button>
+</div>
+</div>
+<!-- 4 Summary KPI Metric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 pb-6">
+<!-- Card 1: Total Users -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Registered</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12.4%
+        </span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">18,420</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">users</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mt-2 overflow-hidden flex">
+<div class="bg-primary h-full" style="width: 61%" title="Farmers: 61%"></div>
+<div class="bg-secondary-container h-full" style="width: 37%" title="Wholesalers: 37%"></div>
+<div class="bg-outline h-full" style="width: 2%" title="Agents: 2%"></div>
+</div>
+<div class="flex items-center justify-between pt-2 text-[11px] text-on-surface-variant">
+<span><strong class="text-primary font-bold">11,240</strong> Farmers</span>
+<span><strong class="text-secondary font-bold">6,880</strong> Buyers</span>
+<span><strong class="text-on-surface font-bold">300</strong> OCR</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Verified Accounts -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">KYC Certified</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-2 py-0.5 rounded-full">
+          87.7%
+        </span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-primary font-extrabold tracking-tight">16,150</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">cleared</span>
+</div>
+<div class="flex items-center gap-1.5 pt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span>MINADER biometric card &amp; MTN/Orange MoMo valid</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Pending KYC -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="w-9 h-9 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[20px]">pending_actions</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Pending Audit</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold bg-secondary-fixed-dim/20 px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Urgent
+        </span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-secondary font-extrabold tracking-tight">42</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">queues waiting</span>
+</div>
+<div class="flex items-center justify-between pt-2 text-[12px] text-on-surface-variant">
+<span class="font-medium text-secondary font-label-sm">28 MINADER Farmer Coops</span>
+<span class="text-outline">14 Buyer NUI Tax IDs</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Suspended / Flagged -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="w-9 h-9 rounded-xl bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Sanctioned / Holds</span>
+</div>
+<span class="font-label-sm text-label-sm text-error font-bold bg-error-container px-2 py-0.5 rounded-full">
+          0.09% Rate
+        </span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-error font-extrabold tracking-tight">18</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">accounts flagged</span>
+</div>
+<div class="flex items-center gap-1.5 pt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-error">report</span>
+<span>Weighbridge &amp; Escrow transit disputes</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Filters & Search Toolbar -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm mb-6 flex flex-col gap-3">
+<!-- Row 1: Search and Primary Quick Filters -->
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+<!-- Search Input -->
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-3.5 text-outline text-[22px]">search</span>
+<input class="w-full h-12 pl-12 pr-4 bg-surface rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Search user by name, +237 phone, NUI tax ID, or cooperative..." type="text" value=""/>
+</div>
+<!-- Quick Role Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+<button class="h-10 px-3.5 rounded-xl bg-primary text-on-primary font-label-sm text-label-sm font-bold flex items-center gap-1.5 shadow-sm whitespace-nowrap" type="button">
+<span>All Roles</span>
+<span class="bg-surface-container-lowest/20 px-1.5 py-0.5 rounded text-[11px]">18,420</span>
+</button>
+<button class="h-10 px-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">agriculture</span>
+<span>Farmers</span>
+<span class="text-on-surface-variant text-[11px]">11,240</span>
+</button>
+<button class="h-10 px-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">storefront</span>
+<span>Wholesale Buyers</span>
+<span class="text-on-surface-variant text-[11px]">6,880</span>
+</button>
+<button class="h-10 px-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">document_scanner</span>
+<span>OCR Field Agents</span>
+<span class="text-on-surface-variant text-[11px]">300</span>
+</button>
+</div>
+</div>
+<!-- Row 2: Secondary Dropdowns Filter Ribbon -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider mr-1">Filter By:</span>
+<!-- Status Dropdown -->
+<div class="flex items-center bg-surface rounded-xl px-3 py-1.5 gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">filter_list</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Account:</span>
+<select class="bg-transparent font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer">
+<option value="all">All Statuses (18,420)</option>
+<option value="active">Active &amp; Verified</option>
+<option value="pending">Pending Review (42)</option>
+<option value="suspended">Suspended / Flagged (18)</option>
+</select>
+</div>
+<!-- Hub Filter Dropdown -->
+<div class="flex items-center bg-surface rounded-xl px-3 py-1.5 gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Basin/Hub:</span>
+<select class="bg-transparent font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer">
+<option value="all">All Hubs (Littoral, Centre, West, SW)</option>
+<option selected="" value="foumbot">Foumbot (Agri Basin West)</option>
+<option value="douala">Douala (Marché Sandaga)</option>
+<option value="yaounde">Yaoundé (Marché Mfoundi / Mvan)</option>
+<option value="buea">Buea (Southwest Mount Basin)</option>
+<option value="bafoussam">Bafoussam (Highlands)</option>
+</select>
+</div>
+<!-- Verification Accreditation Filter -->
+<div class="flex items-center bg-surface rounded-xl px-3 py-1.5 gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">verified_user</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Accreditation:</span>
+<select class="bg-transparent font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer">
+<option value="all">All Credentials</option>
+<option selected="" value="minader">MINADER Certified ✓</option>
+<option value="momo">MoMo KYC Cleared (Tier 2)</option>
+<option value="unverified">Unverified Documents</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-9 px-3 rounded-lg bg-surface hover:bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+<span>Reset Filters</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content Dual Panel Grid: Left Table (68%) / Right Detail Panel (32%) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start pb-12">
+<!-- LEFT USERS TABLE SECTION (8 Cols of 12) -->
+<div class="xl:col-span-8 flex flex-col gap-4">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Table Control Strip -->
+<div class="p-4 bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+<span class="font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider">6 Users in Active Filter</span>
+<span class="text-outline text-label-sm font-normal">| Western Agri Basin Node</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sort by:</span>
+<select class="bg-surface rounded-lg px-2.5 py-1 text-on-surface font-label-sm text-label-sm font-semibold focus:outline-none cursor-pointer">
+<option>Latest Harvest Activity</option>
+<option>Registration Date</option>
+<option>Escrow Volume (FCFA)</option>
+<option>Trust Rating</option>
+</select>
+</div>
+</div>
+<!-- Responsive Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container/60 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3.5 px-4 w-10">
+<span class="sr-only">Select</span>
+</th>
+<th class="py-3.5 px-3">User &amp; Entity</th>
+<th class="py-3.5 px-3">Contact / Channel</th>
+<th class="py-3.5 px-3">Role</th>
+<th class="py-3.5 px-3">Hub / Location</th>
+<th class="py-3.5 px-3">KYC Badge</th>
+<th class="py-3.5 px-3">Status</th>
+<th class="py-3.5 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-md text-body-md">
+<!-- ROW 1: SELECTED ROW (Mama Odette Njikam) -->
+<tr class="bg-primary/5 hover:bg-primary/10 transition-colors cursor-pointer group shadow-[inset_4px_0_0_#1e6b3a]">
+<td class="py-3.5 px-4">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-headline-sm text-headline-sm flex items-center justify-center font-bold relative flex-shrink-0">
+                      ON
+                      <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-primary rounded-full border-2 border-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-primary">check</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-bold truncate group-hover:text-primary transition-colors flex items-center gap-1.5">
+                        Mama Odette Njikam
+                        <span class="material-symbols-outlined text-[16px] text-primary" title="MINADER Verified Farmer">verified</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">ID: #USR-2094 • GIC Maraîchers</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">+237 677 82 14 09</span>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">dialpad</span> USSD (*141#)
+                    </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">psychiatry</span>
+                    Productrice
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Foumbot, West</span>
+<span class="font-label-sm text-label-sm text-outline">Noun Basin (Zone 4)</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold inline-flex items-center gap-1 shadow-sm" title="National Ministry of Agriculture Verified">
+<span class="material-symbols-outlined text-[13px]">shield</span> MINADER ✓
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Active
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="w-8 h-8 rounded-lg bg-primary-fixed text-on-primary-fixed-variant hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" title="Verified Badge Active" type="button">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:text-error hover:bg-error-container flex items-center justify-center transition-colors" title="Suspend User" type="button">
+<span class="material-symbols-outlined text-[16px]">block</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors" title="Options" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 2: Jean-Luc Mbida (Grossiste Sandaga) -->
+<tr class="hover:bg-surface-container transition-colors cursor-pointer group">
+<td class="py-3.5 px-4">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed font-headline-sm text-headline-sm flex items-center justify-center font-bold flex-shrink-0">
+                      JM
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+                        Jean-Luc Mbida
+                      </span>
+<span class="font-label-sm text-label-sm text-outline">ID: #USR-8411 • Grossiste Sandaga</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">+237 699 44 21 80</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">phone_android</span> Android App
+                    </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed-dim/20 text-secondary font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">storefront</span>
+                    Wholesale Buyer
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Douala, Littoral</span>
+<span class="font-label-sm text-label-sm text-outline">Marché Sandaga Hall B</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold inline-flex items-center gap-1" title="NUI pending tax clerk verification">
+<span class="material-symbols-outlined text-[13px]">pending</span> NUI Pending
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed/50 text-secondary font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Review Req.
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="h-8 px-2.5 rounded-lg bg-primary text-on-primary hover:bg-tertiary font-label-sm text-label-sm flex items-center gap-1 transition-colors" title="Verify User" type="button">
+<span class="material-symbols-outlined text-[14px]">check</span> Verify
+                    </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors" title="Options" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 3: Pa Samuel Forche -->
+<tr class="hover:bg-surface-container transition-colors cursor-pointer group">
+<td class="py-3.5 px-4">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface font-headline-sm text-headline-sm flex items-center justify-center font-bold flex-shrink-0">
+                      PS
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate group-hover:text-primary transition-colors flex items-center gap-1">
+                        Pa Samuel Forche
+                        <span class="material-symbols-outlined text-[15px] text-primary">verified</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">ID: #USR-1092 • Plantains Export</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">+237 675 11 90 32</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">support_agent</span> Agent Assisted
+                    </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">psychiatry</span>
+                    Farmer (Plantains)
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Buea, Southwest</span>
+<span class="font-label-sm text-label-sm text-outline">Molyko Basin Hub</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">shield</span> MINADER ✓
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Active
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:text-error hover:bg-error-container flex items-center justify-center transition-colors" title="Suspend User" type="button">
+<span class="material-symbols-outlined text-[16px]">block</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors" title="Options" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 4: Coopérative Agricole du Noun -->
+<tr class="hover:bg-surface-container transition-colors cursor-pointer group">
+<td class="py-3.5 px-4">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-primary font-headline-sm text-headline-sm flex items-center justify-center font-bold flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+                        Coop Agricole du Noun
+                      </span>
+<span class="font-label-sm text-label-sm text-outline">ID: #COP-049 • GIC (120 Membres)</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">+237 670 33 45 12</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">language</span> Web Portal
+                    </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">groups</span>
+                    Producer Coop
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Foumbot, West</span>
+<span class="font-label-sm text-label-sm text-outline">Koutaba Agri Station</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">rule</span> Audit Req.
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed/50 text-secondary font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Pending Review
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="h-8 px-2.5 rounded-lg bg-primary text-on-primary hover:bg-tertiary font-label-sm text-label-sm flex items-center gap-1 transition-colors" title="Audit Cooperative" type="button">
+<span class="material-symbols-outlined text-[14px]">fact_check</span> Audit
+                    </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors" title="Options" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 5: Ibrahim Bello (Suspended) -->
+<tr class="hover:bg-surface-container transition-colors cursor-pointer group bg-error-container/10">
+<td class="py-3.5 px-4">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container text-error font-headline-sm text-headline-sm flex items-center justify-center font-bold flex-shrink-0">
+                      IB
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate group-hover:text-error transition-colors flex items-center gap-1">
+                        Ibrahim Bello
+                        <span class="material-symbols-outlined text-[15px] text-error">warning</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">ID: #USR-7730 • Bafoussam Transit</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">+237 694 28 77 15</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">desktop_windows</span> Web Console
+                    </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed-dim/20 text-secondary font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+                    Bulk Buyer / Transit
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Bafoussam, West</span>
+<span class="font-label-sm text-label-sm text-outline">Gare Routière Hub</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-error font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">gavel</span> Scale Dispute
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-error-container text-error font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Suspended
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="h-8 px-2.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors flex items-center gap-1" title="Inspect dispute file" type="button">
+<span class="material-symbols-outlined text-[14px]">manage_search</span> Inspect
+                    </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container text-primary hover:bg-primary-fixed flex items-center justify-center transition-colors" title="Reactivate" type="button">
+<span class="material-symbols-outlined text-[16px]">lock_reset</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 6: Marie Claire Talla (Field OCR Agent) -->
+<tr class="hover:bg-surface-container transition-colors cursor-pointer group">
+<td class="py-3.5 px-4">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-headline-sm text-headline-sm flex items-center justify-center font-bold flex-shrink-0">
+                      MC
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate group-hover:text-primary transition-colors flex items-center gap-1">
+                        Marie Claire Talla
+                        <span class="material-symbols-outlined text-[15px] text-primary">badge</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">ID: #AGT-0082 • Field OCR Agent</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">+237 678 90 12 34</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">phone_android</span> OCR Scanner App
+                    </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">document_scanner</span>
+                    Field OCR Agent
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Foumbot Hub</span>
+<span class="font-label-sm text-label-sm text-outline">Terminal Poste #03</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">verified</span> Verified Agent ✓
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Active
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="h-8 px-2.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors flex items-center gap-1" title="Edit Agent Permissions" type="button">
+<span class="material-symbols-outlined text-[14px]">edit</span> Edit
+                    </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors" title="Options" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination Controls -->
+<div class="p-4 bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-3 text-on-surface-variant">
+<div class="flex items-center gap-2 font-label-sm text-label-sm">
+<span>Showing <strong class="text-on-surface font-bold">1 to 6</strong> of <strong class="text-on-surface font-bold">18,420</strong> users</span>
+<span class="text-outline">•</span>
+<span class="text-primary font-medium">Page 1 of 3,070</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="h-9 px-3 rounded-lg bg-surface hover:bg-surface-container disabled:opacity-40 text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span> Prev
+            </button>
+<div class="flex items-center gap-1 px-1">
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-bold" type="button">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface text-on-surface font-label-sm text-label-sm font-semibold" type="button">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface text-on-surface font-label-sm text-label-sm font-semibold" type="button">3</button>
+<span class="px-1 text-outline font-label-sm text-label-sm">...</span>
+<button class="w-9 h-8 rounded-lg hover:bg-surface text-on-surface font-label-sm text-label-sm font-semibold" type="button">3,070</button>
+</div>
+<button class="h-9 px-3 rounded-lg bg-surface hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors" type="button">
+              Next <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Operations Banner / MINADER Batch Verification Notice -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">policy</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-bold">MINADER Biometric Bulk Sync</span>
+<span class="font-body-md text-body-md text-on-surface-variant">42 Coops &amp; Producers awaiting official regional stamp verification from the Bafoussam Divisional Delegation.</span>
+</div>
+</div>
+<button class="h-10 px-4 rounded-xl bg-primary text-on-primary font-label-sm text-label-sm font-bold hover:bg-tertiary transition-colors flex items-center gap-1.5 flex-shrink-0 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span> Run MINADER Sync
+        </button>
+</div>
+</div>
+<!-- RIGHT DETAIL & HISTORY INSPECTION PANEL (4 Cols of 12) -->
+<!-- Inspecting Selected User: Mama Odette Njikam -->
+<div class="xl:col-span-4 flex flex-col gap-4">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-5 sticky top-20">
+<!-- Header: Close button & User Identity Header -->
+<div class="flex items-start justify-between pb-3">
+<div class="flex items-center gap-3.5">
+<div class="w-16 h-16 rounded-2xl bg-primary text-on-primary font-headline-lg text-headline-lg flex items-center justify-center font-extrabold relative shadow-[0_4px_12px_rgba(30,107,58,0.2)]">
+              ON
+              <span class="absolute -bottom-1 -right-1 w-5 h-5 bg-primary-fixed text-on-primary-fixed-variant rounded-full flex items-center justify-center border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[12px] font-bold">check</span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Mama Odette Njikam</h2>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Verified Farmer / Productrice</span>
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Foumbot, West Region (CMR)
+              </span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-colors" title="Close inspector panel" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- 4 Key Quick Stats Grid -->
+<div class="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-surface-container-low">
+<div class="flex flex-col p-2.5 bg-surface-container-lowest rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-[11px]">Harvests Listed</span>
+<span class="font-title-lg text-title-lg text-primary font-bold mt-0.5">24 Batches</span>
+<span class="font-label-sm text-label-sm text-outline text-[11px]">Roma Tomatoes, Peppers</span>
+</div>
+<div class="flex flex-col p-2.5 bg-surface-container-lowest rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-[11px]">Escrow Settled</span>
+<span class="font-title-lg text-title-lg text-on-surface font-extrabold mt-0.5">8.4M FCFA</span>
+<span class="font-label-sm text-label-sm text-primary font-medium text-[11px]">100% Release Rate</span>
+</div>
+<div class="flex flex-col p-2.5 bg-surface-container-lowest rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-[11px]">Trust Score</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">4.9</span>
+<span class="material-symbols-outlined text-[16px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-outline text-[11px]">(38 reviews)</span>
+</div>
+</div>
+<div class="flex flex-col p-2.5 bg-surface-container-lowest rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-[11px]">Enrolled Via</span>
+<span class="font-title-md text-title-md text-on-surface font-bold mt-0.5">Jan 2024</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[11px]">USSD GSM *141#</span>
+</div>
+</div>
+<!-- Verification / KYC Official Credentials Box -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider">KYC &amp; Accreditations</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span> Tier 3 Level
+            </span>
+</div>
+<!-- MINADER Document item -->
+<div class="p-3 rounded-xl bg-surface flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">MINADER Farmer Card</span>
+<span class="font-label-sm text-label-sm text-outline">#MINADER-CMR-2023-88</span>
+</div>
+</div>
+<button class="h-8 px-2.5 rounded-lg bg-surface-container-highest hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">visibility</span> View
+            </button>
+</div>
+<!-- MTN MoMo Escrow Account Item -->
+<div class="p-3 rounded-xl bg-surface flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">MTN Mobile Money Escrow</span>
+<span class="font-label-sm text-label-sm text-outline">+237 677 82 14 09 • <strong class="text-primary font-bold">Match 100%</strong></span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]" title="Identity verified with Telecom API">check_circle</span>
+</div>
+<!-- Cooperative affiliation -->
+<div class="p-3 rounded-xl bg-surface flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">diversity_3</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">GIC Maraîchers de Foumbot</span>
+<span class="font-label-sm text-label-sm text-outline">Section Tomates Noun • Adhérente #14</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant text-[11px] font-bold">Active</span>
+</div>
+</div>
+<!-- Quick Admin Action Bar -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="grid grid-cols-2 gap-2">
+<button class="h-11 rounded-xl bg-primary text-on-primary font-label-sm text-label-sm font-bold hover:bg-tertiary transition-colors flex items-center justify-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Verify &amp; Certify</span>
+</button>
+<button class="h-11 rounded-xl bg-surface-container text-on-surface hover:bg-error-container hover:text-error font-label-sm text-label-sm font-bold transition-colors flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span>Suspend User</span>
+</button>
+</div>
+<button class="h-11 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm font-semibold transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">sms</span>
+<span>Send Direct SMS Notification (+237)</span>
+</button>
+</div>
+<!-- Audit Timeline & Recent Operations -->
+<div class="flex flex-col gap-3 pt-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider">Audit &amp; Activity Log</span>
+<span class="font-label-sm text-label-sm text-outline">Realtime</span>
+</div>
+<div class="flex flex-col gap-3 relative before:absolute before:top-2 before:bottom-2 before:left-[11px] before:w-0.5 before:bg-surface-container">
+<!-- Timeline Item 1 -->
+<div class="flex items-start gap-3 relative">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-[12px]">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Listed 40 crates Roma Tomatoes</span>
+<span class="text-[12px] text-on-surface-variant">Via USSD (*141#) • Lot #CMR-704 • 400 000 FCFA</span>
+<span class="text-[11px] text-outline mt-0.5">10 minutes ago</span>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="flex items-start gap-3 relative">
+<div class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-on-secondary flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-[12px]">payments</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Escrow Payout Disbursed</span>
+<span class="text-[12px] text-on-surface-variant">950 000 FCFA released • Penja Pepper shipment to Douala Sandaga cleared</span>
+<span class="text-[11px] text-outline mt-0.5">Yesterday, 16:42</span>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="flex items-start gap-3 relative">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-[12px]">sim_card</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">2G GSM SIM Handshake Verified</span>
+<span class="text-[12px] text-on-surface-variant">MTN Cameroon IMSI network token match</span>
+<span class="text-[11px] text-outline mt-0.5">3 days ago</span>
+</div>
+</div>
+<!-- Timeline Item 4 -->
+<div class="flex items-start gap-3 relative">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-[12px]">rate_review</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Received 5★ Review</span>
+<span class="text-[12px] text-on-surface-variant">"Qualité tomate fraîche impeccable, bon emballage caisse."</span>
+<span class="text-[11px] text-outline mt-0.5">12 Oct 2024</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Internal Admin Notes Box -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">note_alt</span> Internal Operations Note
+            </span>
+<span class="text-[11px] text-outline">Dr. E. Mbarga</span>
+</div>
+<p class="text-[12px] text-on-surface-variant italic">
+            "Priority farmer for West region harvest aggregation corridor. High delivery reliability index across 6 consecutive dry-season planting cycles."
+          </p>
+<div class="flex items-center gap-2 mt-1">
+<input class="w-full h-8 px-2.5 rounded-lg bg-surface-container-lowest text-[12px] text-on-surface placeholder:text-outline focus:outline-none" placeholder="Add confidential memo..." type="text"/>
+<button class="h-8 px-3 rounded-lg bg-primary text-on-primary text-[12px] font-bold hover:bg-tertiary transition-colors" type="button">Save</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

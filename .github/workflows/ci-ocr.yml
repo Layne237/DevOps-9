@@ -1,0 +1,26 @@
+# CI for services/ocr-service — owner: ATANGA
+name: ci-ocr
+
+on:
+  push:
+    branches: [develop, main]
+    paths: ["services/ocr-service/**", ".github/workflows/ci-ocr.yml", ".github/workflows/_python-service.yml"]
+  pull_request:
+    paths: ["services/ocr-service/**", ".github/workflows/ci-ocr.yml", ".github/workflows/_python-service.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ci-ocr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/_python-service.yml
+    with:
+      path: services/ocr-service
+      image: ocr-service
+    secrets: inherit

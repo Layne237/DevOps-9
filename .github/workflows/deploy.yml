@@ -1,0 +1,98 @@
+# Continuous Delivery
+#   develop -> staging     (automatic after the CI workflows succeed)
+#   main    -> production  (needs approval: GitHub Environment "production" with required reviewers)
+# Every deployment re-tags all images as <env>-<run number>, so a rollback = re-deploy an older tag.
+name: deploy
+
+on:
+  workflow_run:
+    workflows: [ci-auth, ci-admin, ci-product, ci-ussd, ci-ocr, ci-order, ci-notification, ci-feedback, ci-frontend, ci-gateway]
+    types: [completed]
+    branches: [develop, main]
+  workflow_dispatch:
+    inputs:
+      environment: { type: choice, options: [staging, production], required: true }
+      rollback_tag: { type: string, required: false, description: "e.g. production-12 (leave empty for latest)" }
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-${{ github.event.workflow_run.head_branch || inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || (github.event.workflow_run.head_branch == 'main' && 'production' || 'staging') }}
+    env:
+      ENV_NAME: ${{ inputs.environment || (github.event.workflow_run.head_branch == 'main' && 'production' || 'staging') }}
+      SOURCE_TAG: ${{ (inputs.environment == 'production' || github.event.workflow_run.head_branch == 'main') && 'main' || 'develop' }}
+      REGISTRY: ghcr.io/${{ github.repository_owner }}/devops-9
+      SERVICES: api-gateway frontend auth-service product-service order-service notification-service ussd-service feedback-service admin-service ocr-service
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "REGISTRY=${REGISTRY,,}" >> "$GITHUB_ENV"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Promote images to a release tag
+        id: tag
+        run: |
+          if [ -n "${{ inputs.rollback_tag }}" ]; then
+            echo "tag=${{ inputs.rollback_tag }}" >> "$GITHUB_OUTPUT"; echo "Rolling back to ${{ inputs.rollback_tag }}"; exit 0
+          fi
+          TAG="${ENV_NAME}-${GITHUB_RUN_NUMBER}"
+          for s in $SERVICES; do
+            if docker buildx imagetools inspect "$REGISTRY/$s:$SOURCE_TAG" >/dev/null 2>&1; then
+              docker buildx imagetools create -t "$REGISTRY/$s:$TAG" "$REGISTRY/$s:$SOURCE_TAG"
+            else
+              echo "::warning::$s has no '$SOURCE_TAG' image yet (its CI has not pushed one); skipped"
+            fi
+          done
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+      - name: Check deployment secrets
+        id: secrets
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          if [ -z "$HOST" ]; then
+            echo "::notice::DEPLOY_HOST is not set for '$ENV_NAME' — images are promoted, server deploy skipped. See docs/runbooks/deploy.md"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Copy compose files to the server
+        if: steps.secrets.outputs.ready == 'true'
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          source: "infra/*"
+          target: "~/agrolink"
+      - name: Pull and restart on the server
+        if: steps.secrets.outputs.ready == 'true'
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          envs: REGISTRY
+          script: |
+            set -e
+            cd ~/agrolink
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            export IMAGE_TAG=${{ steps.tag.outputs.tag }} REGISTRY=$REGISTRY
+            docker compose -f infra/docker-compose.yml -f infra/docker-compose.prod.yml pull --ignore-pull-failures
+            docker compose -f infra/docker-compose.yml -f infra/docker-compose.prod.yml up -d --no-build --remove-orphans
+            sleep 20
+            curl -fsS http://localhost:8080/health
+      - name: Summary
+        run: |
+          echo "### Deployed to **$ENV_NAME** with tag \`${{ steps.tag.outputs.tag }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Rollback: run *deploy* manually with rollback_tag = an earlier \`$ENV_NAME-N\` tag." >> "$GITHUB_STEP_SUMMARY"

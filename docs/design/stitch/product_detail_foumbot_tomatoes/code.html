@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary":"#005128","surface-container-lowest":"#ffffff","inverse-primary":"#8bd79b","surface":"#f6fbf5","secondary":"#7f5700","secondary-fixed-dim":"#ffba3b","on-tertiary-container":"#81eda1","inverse-surface":"#2c322e","on-surface-variant":"#404940","surface-container-high":"#e5e9e4","on-secondary":"#ffffff","tertiary-fixed":"#8df9ac","surface-container":"#ebefea","on-primary":"#ffffff","inverse-on-surface":"#edf2ed","surface-dim":"#d7dbd6","primary-container":"#1e6b3a","on-secondary-container":"#6a4800","secondary-fixed":"#ffdead","on-secondary-fixed-variant":"#604100","outline-variant":"#bfc9bd","tertiary-fixed-dim":"#71dc92","on-error-container":"#93000a","on-tertiary-fixed":"#00210d","error-container":"#ffdad6","primary":"#005226","on-tertiary-fixed-variant":"#005229","on-primary-fixed-variant":"#005227","outline":"#707a6f","on-error":"#ffffff","on-primary-fixed":"#00210c","on-background":"#181d1a","surface-variant":"#dfe4df","primary-fixed-dim":"#8bd79b","on-surface":"#181d1a","surface-container-highest":"#dfe4df","on-secondary-fixed":"#281900","secondary-container":"#feb316","surface-container-low":"#f0f5f0","error":"#ba1a1a","on-primary-container":"#9ce9ab","primary-fixed":"#a6f4b6","background":"#f6fbf5","tertiary-container":"#006c37","surface-bright":"#f6fbf5","surface-tint":"#1f6c3b","on-tertiary":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-lg":"1rem","gutter":"1rem","gutter-mobile":"0.75rem","space-xs":"0.25rem","margin":"1rem","margin-desktop":"2rem","space-xl":"1.5rem","space-md":"0.75rem","space-sm":"0.5rem"},fontFamily:{"body-md":["Inter"],"headline-lg":["Epilogue"],"label-md":["Inter"],"label-sm":["Inter"],"title-lg":["Inter"],"headline-sm":["Epilogue"],"display-lg":["Epilogue"],"price-display":["Epilogue"],"body-lg":["Inter"],"headline-md":["Epilogue"],"display-lg-mobile":["Epilogue"],"label-lg":["Inter"],"title-md":["Inter"]},fontSize:{"body-md":["15px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","fontWeight":"700"}],"label-md":["14px",{"lineHeight":"18px","fontWeight":"500"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"price-display":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-lg":["17px",{"lineHeight":"26px","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"700"}],"display-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-lg":["15px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button class="min-w-[48px] min-h-[48px] flex items-center justify-center text-on-surface rounded-full hover:bg-surface-container-high transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="AgroLink Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBfSdaT8V85QMaOgi0R4-4r8r_mGQls9_CRLBi1mPnI8VuRJNRHrmSv_Yg0yykUMysbViv1VG6qLYa4RwjeOqj-lVmjpshosXQXZB1VpzpcDz4yl90RA5bu-6h4h2jghNApP-OHSYAu7cSOUSdSA1xT0QdZg9PoPj0aHdnC4g4fukCTz2fJQ1W_d759oh8GCXsJCFW--mZfl3xLDQFzpLMQh-sKxCIOlYtYKSpIoAu9Jw"/><h1 class="font-title-lg text-title-lg text-on-surface truncate">Produce Details</h1></div><div class="flex items-center gap-space-xs"><div class="bg-surface-container-high rounded-full p-0.5 flex items-center h-8"><button class="h-7 min-w-[28px] px-1.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-[0_1px_2px_rgba(31,36,33,0.08)] flex items-center justify-center" type="button">EN</button><button class="h-7 min-w-[28px] px-1.5 rounded-full text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center" type="button">FR</button></div><div class="min-w-[48px] min-h-[48px] flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM1fM15yNgb3jPquic6qmGuTRmOJW3QAouVLv4Nqz3iibqoKLWlJoPB3Hk_yWHp3TPjYcgw_P7VriIfQd7nNp4Dio-zQndAD2Jk1S8rwUKaMDF3IK8eldAi8qr0fc40I6QgGO3GfwxmV2WEken9tEqeSVnlEeqMrZ5O7ed5camgTiPIdLUfomEvs3qRbAseL8thoFI5Fncvjszcwx262aMKVaNWS-of03Hc_yu7ByS"/></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-36">
+<!-- Image Gallery Section -->
+<section class="relative w-full overflow-hidden bg-surface-container-low">
+<div class="relative w-full aspect-[4/3] overflow-hidden" id="gallery-container">
+<div class="flex w-full h-full transition-transform duration-300 ease-out" id="slider" style="transform: translateX(0%);">
+<!-- Slide 1 -->
+<div class="w-full h-full flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Vibrant, freshly harvested deep red Roma tomatoes carefully arranged in sturdy wooden crates under warm morning sunlight in Foumbot Cameroon. Droplets of morning dew glisten on the firm, unbruised skins. Agricultural natural daylight, high resolution documentary style, earthy rich green and terracotta tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCffky3-SqScpBN0nNJ83Tgh6g4-cOGrK6XSXiuI2DVqOzswerzFLy4C6N7g795w75r2ttNGNL_VJXrffRPZc_Np2n4y8hHmJc13c_FLY-ZwWd8jFR_z16YOK7n0oVcCxQZwq4dlL9mA-y3reqgV2bNPqYLrXMDRVwiBcQMWZhN7jnglnZM3za5jWYg32ZGr0kZU8TPWrWETidtPFss5P0KO-swC5qfy2DoGi-zzemd"/>
+</div>
+<!-- Slide 2 -->
+<div class="w-full h-full flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Close up view of premium Grade A Roma tomatoes showing thick firm flesh, uniform elongated oval shape, bright glossy red color, and clean fresh green calyx stems still intact in an open woven basket on fertile red volcanic soil." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgjznBQL-Bwwgpwv1xV3iu0gsx53vYeYOLKoCruA1_KOuW3FkuBE3VgYiV8bfacHSWaC75UwF0a7RqeP0jzOYPhoJRLHBpeTXoHwvVklZvwf0NUX5YpD2sagaqe-6vk0MzWnOvazeR9H54uHuu9NEWmWEnrzVRc6v0StFT6TFcCUgDzNyYnNA2Rt12e0wR-WfT1ZpPBLFhpdNkgRSksmaTWYnmr9EhL4jEiVCTXx81"/>
+</div>
+<!-- Slide 3 -->
+<div class="w-full h-full flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Traditional Cameroonian wooden transport crates packed with ripe firm tomatoes cushioned with fresh broad green banana leaves inside a rustic sorting depot in West Region Cameroon, soft ambient warehouse light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_Mi5p65QbXxRrpGQzxTwjoW80lzGWbPamHi_43DwSsG6InK0Rf-MeEH6C3hW9vcpKs_TyRLcV1MbwftbC39VmQi-FBNJSBQhmKdd7tWcJIZ7FHMhUfyH1UYDboo69oOxiLc2VKJjyPrL5JLtGzgt_aAF0wZmKYH7hM5isvtwaYtkhznA23d35sux8Jdn6F_JhywE1LUum0g_wwQvg0a7PEIWp95l-2DvJQ5hmw4fg"/>
+</div>
+<!-- Slide 4 -->
+<div class="w-full h-full flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Mama Odette Njikam smiling warmly beside neatly stacked crates of harvested tomatoes in a lush green Foumbot farmland basin with rolling misty hills in the background, authentic Cameroonian rural cooperative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSPU76uZTDBRABBkS_IF-bH-vBsIclyvRRf4Mh23xrHZQ0vQlWJxXz_SNusqqOPURJk5oLn7knhwfAuOciNVaeo7IKgD7te8aki43uk4S8kdgf5z5tI71cuqxwAZDYClyZzpD16LcG_R8iE_s0f6cDFK5qIpKuy2i4atmDlyC2qtRe1BeDrhOBk2eJ_znjbCcZOuhIZtLpIw_7xZlt1vqu9xG95-5iaDLuyvnInzJZ"/>
+</div>
+</div>
+<!-- Scrim Overlay for Badges -->
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/60 via-transparent to-inverse-surface/30 pointer-events-none"></div>
+<!-- Floating Header Actions over image -->
+<div class="absolute top-space-sm left-space-sm right-space-sm flex items-center justify-between pointer-events-auto">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/90 backdrop-blur-md text-on-primary font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+            Harvested Today
+          </span>
+</div>
+<button aria-label="Save to favorites" class="w-12 h-12 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface flex items-center justify-center shadow-md active:scale-95 transition-transform" id="fav-btn" onclick="toggleFavorite(this)" type="button">
+<span class="material-symbols-outlined text-[24px] text-on-surface" id="fav-icon">favorite_border</span>
+</button>
+</div>
+<!-- Bottom Badges & Indicators on Image -->
+<div class="absolute bottom-space-sm left-space-sm right-space-sm flex items-end justify-between pointer-events-none">
+<div class="flex flex-wrap gap-1.5 max-w-[70%]">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/90 text-on-secondary-fixed font-label-sm text-label-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+            Grade A Selected
+          </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 text-primary font-label-sm text-label-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+            Farm Gate Verified
+          </span>
+</div>
+<!-- Slider Pagination Counter -->
+<div class="px-2.5 py-1 rounded-full bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-label-sm backdrop-blur-sm">
+<span id="current-slide">1</span> / 4
+        </div>
+</div>
+</div>
+<!-- Gallery Thumbnail Dots -->
+<div class="flex justify-center items-center gap-2 py-2.5 bg-surface">
+<button aria-label="Slide 1" class="slide-dot w-6 h-2 rounded-full bg-primary transition-all duration-200" onclick="setSlide(0)"></button>
+<button aria-label="Slide 2" class="slide-dot w-2 h-2 rounded-full bg-outline-variant transition-all duration-200" onclick="setSlide(1)"></button>
+<button aria-label="Slide 3" class="slide-dot w-2 h-2 rounded-full bg-outline-variant transition-all duration-200" onclick="setSlide(2)"></button>
+<button aria-label="Slide 4" class="slide-dot w-2 h-2 rounded-full bg-outline-variant transition-all duration-200" onclick="setSlide(3)"></button>
+</div>
+</section>
+<!-- Main Content Body -->
+<div class="flex flex-col px-margin gap-space-lg mt-space-sm">
+<!-- Crop Title & Pricing Card -->
+<section class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div>
+<div class="flex items-center gap-1.5 text-primary mb-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Foumbot, West Region</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface leading-tight">Fresh Foumbot Roma Tomatoes</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Tomates fraîches de Foumbot (Variété Roma)</p>
+</div>
+<!-- Price & Quantity Banner -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-2">
+<div class="flex items-baseline justify-between flex-wrap gap-1">
+<div class="flex items-baseline gap-1.5">
+<span class="font-price-display text-price-display text-primary font-bold">14 000 FCFA</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ crate (~25kg)</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            In Stock
+          </span>
+</div>
+<!-- Bulk Wholesale Perk Highlight -->
+<div class="flex items-center justify-between pt-2 border-t-0 bg-secondary-fixed/30 rounded-lg px-2.5 py-2">
+<div class="flex items-center gap-1.5 text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px] text-secondary">local_offer</span>
+<span class="font-label-sm text-label-sm font-semibold">Bulk Rate: 5+ crates at 13 000 FCFA/crate</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">-7% off</span>
+</div>
+</div>
+<!-- Key Quick Specs Grid -->
+<div class="grid grid-cols-2 gap-space-sm text-on-surface">
+<div class="bg-surface-container p-2.5 rounded-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">inventory_2</span>
+<div class="min-w-0">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Stock Level</span>
+<span class="font-title-md text-title-md font-semibold truncate">45 crates left</span>
+</div>
+</div>
+<div class="bg-surface-container p-2.5 rounded-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">shopping_cart_checkout</span>
+<div class="min-w-0">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Min. Order</span>
+<span class="font-title-md text-title-md font-semibold truncate">2 crates (50kg)</span>
+</div>
+</div>
+</div>
+<!-- Harvest Timing & Spec Tags -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined text-[18px] text-primary">schedule</span>
+<span>Harvested: <strong class="text-on-surface font-semibold">Today, 06:30 AM</strong> (Basin depot)</span>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">verified</span> Firm flesh
+          </span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">local_shipping</span> 4-5 days transit resilience
+          </span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">inventory</span> Standard wooden crates
+          </span>
+</div>
+</div>
+</section>
+<!-- Logistics & Dispatch Map Widget -->
+<section class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Transit &amp; Regional Dispatch</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Expédition directe Ouest -&gt; Douala / Yaoundé</p>
+</div>
+<span class="p-2 rounded-full bg-surface-container text-primary">
+<span class="material-symbols-outlined text-[22px]">route</span>
+</span>
+</div>
+<!-- Mini Map Component (data-location pipeline compliant) -->
+<div class="relative w-full h-36 rounded-xl overflow-hidden shadow-sm" data-location="Foumbot, Cameroon" style="">
+<div class="absolute inset-0 bg-surface-container-high flex flex-col items-center justify-center p-3 text-center">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md mb-1 animate-bounce">
+<span class="material-symbols-outlined text-[20px]">agriculture</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Foumbot Central Depot Hub</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">West Region Agro-Corridor</p>
+</div>
+</div>
+<!-- Courier & Time Route Details -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-start gap-2.5 bg-surface-container-low p-2.5 rounded-xl">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">timer</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Est. Delivery to Douala: 4 - 6 Hours</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Direct bus parcel transit via Buca Voyages, Touristique Express or Finexs.</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5 bg-surface-container-low p-2.5 rounded-xl">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">warehouse</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Daily Hub Dispatch</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Trucks depart Foumbot market depot daily at 09:00 AM &amp; 02:00 PM.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Verified Farmer Identity Card -->
+<section class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex gap-space-md">
+<img class="w-14 h-14 rounded-full object-cover shadow-sm" data-alt="Portrait of Mama Odette Njikam, an experienced Cameroonian woman farmer wearing colorful traditional patterned headwrap and green work apron, standing proudly with warm welcoming expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc_zPUoiJ6qSU2mRmSGkVwFNQvASONtG2uwCWSRSdEyiff_WqniNrenT8HwDaUu3KSj6yyQSNaKKqwK3BRBQ3nG2zptRGeQPfnQzi5y4BOyWrfLWe6apnslyHr9lX-G8SVQpOifnFzdO1oJ3UQqma2q9EAiy_au0D6xgRSzCJUnVLgV3ESU3yOPByk5tOxMCPyGYlSewxDuBj-fozwiubXIfKOw0cqui9_LQngMbj5"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-title-md text-title-md text-on-surface font-bold">Mama Odette Njikam</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Coopérative Agricole de Foumbot (West)</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                Verified Seller
+              </span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+                Coop Partner
+              </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Farmer Stats Row -->
+<div class="grid grid-cols-3 gap-2 bg-surface-container-low rounded-xl p-2.5 text-center">
+<div>
+<span class="font-title-md text-title-md font-bold text-on-surface flex items-center justify-center gap-1">
+            4.9 <span class="material-symbols-outlined text-[16px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">42 Reviews</span>
+</div>
+<div>
+<span class="font-title-md text-title-md font-bold text-on-surface">128</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bulk Orders</span>
+</div>
+<div>
+<span class="font-title-md text-title-md font-bold text-primary">MINADER</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Registered</span>
+</div>
+</div>
+<!-- Direct Contact Action -->
+<a class="min-h-[48px] w-full bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 transition-colors active:scale-[0.99]" href="tel:+237670000000">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span>Call / WhatsApp Seller (Contacter)</span>
+</a>
+</section>
+<!-- Escrow & Buyer Protection Banner -->
+<section class="bg-primary/10 rounded-2xl p-space-lg flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h4 class="font-title-md text-title-md text-primary font-bold">AgroLink Escrow Protected</h4>
+<span class="px-1.5 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold">100% Safe</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-snug">
+          Payment is held in secure escrow via <strong>MTN MoMo</strong> or <strong>Orange Money</strong>. Funds are released to Mama Odette only after you inspect crate freshness at arrival.
+        </p>
+</div>
+</section>
+<!-- Buyer Reviews Section -->
+<section class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Buyer Reviews (Avis)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">4.9 average from verified traders</p>
+</div>
+<div class="flex items-center gap-1 bg-secondary-fixed/40 px-2.5 py-1 rounded-xl">
+<span class="material-symbols-outlined text-[20px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-headline-sm text-headline-sm font-bold text-secondary">4.9</span>
+</div>
+</div>
+<!-- Rating Distribution Miniature Bar -->
+<div class="flex flex-col gap-1.5 bg-surface-container-low p-space-md rounded-xl">
+<div class="flex items-center gap-2 text-label-sm font-label-sm">
+<span class="w-6 text-on-surface font-semibold">5★</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 92%;"></div>
+</div>
+<span class="text-on-surface-variant font-medium">92%</span>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm">
+<span class="w-6 text-on-surface font-semibold">4★</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 8%;"></div>
+</div>
+<span class="text-on-surface-variant font-medium">8%</span>
+</div>
+</div>
+<!-- Reviews Stream -->
+<div class="flex flex-col gap-space-md pt-1">
+<!-- Review 1 -->
+<article class="flex flex-col gap-1.5 bg-surface-container-low/50 p-space-md rounded-xl">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary/20 text-primary font-bold flex items-center justify-center text-label-md">
+                JW
+              </div>
+<div>
+<h5 class="font-label-lg text-label-lg font-semibold text-on-surface">Jean-Marc T.</h5>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Restaurant Le Wouri, Douala</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 days ago</span>
+</div>
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-snug">
+            "Received 10 crates in Akwa. Extremely fresh, not a single bruised tomato. Delivery via Buca Voyages was on time and handled with real care."
+          </p>
+</article>
+<!-- Review 2 -->
+<article class="flex flex-col gap-1.5 bg-surface-container-low/50 p-space-md rounded-xl">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 text-secondary font-bold flex items-center justify-center text-label-md">
+                AB
+              </div>
+<div>
+<h5 class="font-label-lg text-label-lg font-semibold text-on-surface">Aïssatou B.</h5>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Yaoundé Wholesale Trader</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1 week ago</span>
+</div>
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-snug">
+            "Mama Odette is consistently reliable. Neatly padded with fresh plantain leaves to prevent transit heat damage. Will restock next Monday."
+          </p>
+</article>
+<!-- Review 3 -->
+<article class="flex flex-col gap-1.5 bg-surface-container-low/50 p-space-md rounded-xl">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary-container font-bold flex items-center justify-center text-label-md">
+                CF
+              </div>
+<div>
+<h5 class="font-label-lg text-label-lg font-semibold text-on-surface">Chef Fabrice</h5>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Limbe Resort Hotel</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 weeks ago</span>
+</div>
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0.5;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-snug">
+            "Top quality Roma variety for our hotel kitchen sauces. Highly uniform size. Ordered another batch yesterday."
+          </p>
+</article>
+</div>
+</section>
+</div>
+<!-- Sticky Mobile Checkout Bar -->
+<aside aria-label="Purchase Bar" class="fixed bottom-0 inset-x-0 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-safe z-40 px-margin py-space-sm flex flex-col gap-2">
+<!-- Stepper & Dynamic Total Calculation Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Quantity:</span>
+<div class="flex items-center bg-surface-container rounded-full p-0.5">
+<button aria-label="Decrease quantity" class="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center active:bg-surface-container-high transition-colors shadow-sm" onclick="adjustQty(-1)" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-10 text-center font-title-md text-title-md font-bold text-on-surface" id="qty-val">2</span>
+<button aria-label="Increase quantity" class="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center active:bg-surface-container-high transition-colors shadow-sm" onclick="adjustQty(1)" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">crates</span>
+</div>
+<div class="text-right">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Subtotal</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary" id="total-price">28 000 FCFA</span>
+</div>
+</div>
+<!-- Main Order Button & Escrow Badge -->
+<button class="w-full h-[52px] min-h-[52px] bg-primary-container active:bg-primary hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2.5 shadow-md transition-all active:scale-[0.99]" onclick="handleOrder()" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span>Order Now (Commander)</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 text-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">shield</span>
+<span class="font-label-sm text-label-sm">Secured Escrow via MTN MoMo, Orange Money &amp; Bank</span>
+</div>
+</aside>
+</div>
+<!-- Micro-Interactivity Script -->
+<script>
+  let currentSlide = 0;
+  const totalSlides = 4;
+  let quantity = 2;
+  const minQty = 2;
+  const maxQty = 45;
+
+  function setSlide(index) {
+    currentSlide = index;
+    const slider = document.getElementById('slider');
+    const counter = document.getElementById('current-slide');
+    const dots = document.querySelectorAll('.slide-dot');
+
+    if (slider) {
+      slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+    if (counter) {
+      counter.textContent = currentSlide + 1;
+    }
+    dots.forEach((dot, idx) => {
+      if (idx === currentSlide) {
+        dot.classList.add('w-6', 'bg-primary');
+        dot.classList.remove('w-2', 'bg-outline-variant');
+      } else {
+        dot.classList.remove('w-6', 'bg-primary');
+        dot.classList.add('w-2', 'bg-outline-variant');
+      }
+    });
+  }
+
+  function adjustQty(delta) {
+    const newQty = quantity + delta;
+    if (newQty >= minQty && newQty <= maxQty) {
+      quantity = newQty;
+      const qtyElem = document.getElementById('qty-val');
+      const totalElem = document.getElementById('total-price');
+
+      if (qtyElem) qtyElem.textContent = quantity;
+
+      // Pricing logic: 5+ crates = 13 000 FCFA, otherwise 14 000 FCFA
+      const unitPrice = quantity >= 5 ? 13000 : 14000;
+      const total = quantity * unitPrice;
+      
+      // Format with standard space separator for FCFA
+      const formatted = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      if (totalElem) totalElem.textContent = `${formatted} FCFA`;
+    }
+  }
+
+  function toggleFavorite(btn) {
+    const icon = document.getElementById('fav-icon');
+    if (icon) {
+      const isFav = icon.textContent === 'favorite';
+      icon.textContent = isFav ? 'favorite_border' : 'favorite';
+      icon.style.fontVariationSettings = isFav ? "'FILL' 0" : "'FILL' 1";
+      icon.classList.toggle('text-error', !isFav);
+      icon.classList.toggle('text-on-surface', isFav);
+    }
+  }
+
+  function handleOrder() {
+    const totalElem = document.getElementById('total-price');
+    const cost = totalElem ? totalElem.textContent : '28 000 FCFA';
+    alert(`AgroLink Cameroon:\nInitiating Escrow Checkout for ${quantity} crates (${cost}).\nProceeding to MTN MoMo / Orange Money verification.`);
+  }
+
+  // Touch Swipe for Mobile Gallery
+  (function initSwipe() {
+    const gallery = document.getElementById('gallery-container');
+    if (!gallery) return;
+    let startX = 0;
+    let endX = 0;
+
+    gallery.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+
+    gallery.addEventListener('touchend', (e) => {
+      endX = e.changedTouches[0].clientX;
+      const diff = startX - endX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0 && currentSlide < totalSlides - 1) {
+          setSlide(currentSlide + 1);
+        } else if (diff < 0 && currentSlide > 0) {
+          setSlide(currentSlide - 1);
+        }
+      }
+    }, { passive: true });
+  })();
+</script></main></body></html>

@@ -1,0 +1,83 @@
+# Reusable CI pipeline for every Node.js app (NestJS services and the React frontend).
+# Called by ci-<service>.yml. Stages: install -> lint -> format -> test+coverage -> build
+# -> docker build -> Trivy scan -> push to GHCR (only on push to develop/main).
+name: node-service (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      path: { required: true, type: string, description: "Folder of the app, e.g. services/auth-service" }
+      image: { required: true, type: string, description: "Image name, e.g. auth-service" }
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  test:
+    name: lint, test, build
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: "${{ inputs.path }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ inputs.path }}/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Format check
+        run: npm run format:check
+      - name: Unit + e2e tests with coverage
+        run: npm run test:cov
+      - name: Build
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-${{ inputs.image }}
+          path: ${{ inputs.path }}/coverage
+          if-no-files-found: ignore
+
+  docker:
+    name: docker build, scan, push
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/devops-9/${{ inputs.image }}
+      PUSH: ${{ github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'main') }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lowercase image name
+        run: echo "IMAGE=${IMAGE,,}" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        if: env.PUSH == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ inputs.path }}
+          load: true
+          tags: ${{ env.IMAGE }}:ci
+          cache-from: type=gha,scope=${{ inputs.image }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.image }}
+      - name: Scan image (Trivy, fails on fixable CRITICAL)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Push to GHCR (sha + branch tags)
+        if: env.PUSH == 'true'
+        run: |
+          docker tag "$IMAGE:ci" "$IMAGE:sha-${GITHUB_SHA::7}"
+          docker tag "$IMAGE:ci" "$IMAGE:${GITHUB_REF_NAME}"
+          docker push "$IMAGE:sha-${GITHUB_SHA::7}"
+          docker push "$IMAGE:${GITHUB_REF_NAME}"

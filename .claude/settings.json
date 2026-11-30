@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)", "Bash(git log:*)", "Bash(git diff:*)", "Bash(git branch:*)",
+      "Bash(npm run lint)", "Bash(npm run format:check)", "Bash(npm run test:cov)", "Bash(npm test)",
+      "Bash(npm run build)", "Bash(pytest)", "Bash(ruff check:*)", "Bash(./scripts/check-all.sh)"
+    ],
+    "deny": ["Bash(git push --force:*)", "Bash(git push -f:*)", "Read(./.env)", "Read(./**/.env)"]
+  }
+}

@@ -1,0 +1,25 @@
+# dependencies & builds
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+# python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+# env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+# editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+# AI agents: shared config is committed, personal settings are not
+.claude/settings.local.json
+.opencode/node_modules/

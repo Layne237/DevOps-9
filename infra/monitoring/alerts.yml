@@ -1,0 +1,15 @@
+groups:
+  - name: agrolink
+    rules:
+      - alert: ServiceDown
+        expr: up{job="agrolink-services"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.instance }} is down"
+      - alert: HighMemory
+        expr: process_resident_memory_bytes > 300 * 1024 * 1024
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.instance }} uses more than 300 MB"

@@ -1,0 +1,43 @@
+# Weekly contribution report per member (commits, lines, merged PRs) — evidence for the evaluation.
+name: contributions
+
+on:
+  schedule: [{ cron: "0 18 * * 0" }]   # Sundays 18:00 UTC (19:00 Douala)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Commits per author (all branches)
+        run: |
+          {
+            echo "## Commits per member (all branches)"
+            echo '```'
+            git shortlog -sne --all --no-merges
+            echo '```'
+            echo "## Lines added/removed per member"
+            echo '```'
+            git log --all --no-merges --numstat --format='@%an' | awk '/^@/{a=substr($0,2);next} NF==3{add[a]+=$1;del[a]+=$2} END{for(k in add) printf "%-30s +%d -%d\n",k,add[k],del[k]}'
+            echo '```'
+            echo "## Branches per member"
+            echo '```'
+            for m in song atanga kegne; do echo "$m: $(git branch -r | grep -c "/$m/" || true) branch(es)"; done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Merged pull requests per author
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "## Merged pull requests per author"
+            echo '```'
+            gh pr list --state merged --limit 500 --json author --jq '.[].author.login' | sort | uniq -c | sort -rn
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

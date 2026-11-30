@@ -1,0 +1,11 @@
+# Production override: use images built by CI (no local build), no public DB/broker ports.
+# Used by .github/workflows/deploy.yml:
+#   IMAGE_TAG=<sha> docker compose -f infra/docker-compose.yml -f infra/docker-compose.prod.yml pull
+#   IMAGE_TAG=<sha> docker compose -f infra/docker-compose.yml -f infra/docker-compose.prod.yml up -d --no-build
+services:
+  rabbitmq:
+    ports: !reset []
+  minio:
+    ports: !reset []
+  prometheus:
+    ports: !reset []

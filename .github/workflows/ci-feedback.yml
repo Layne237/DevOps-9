@@ -1,0 +1,26 @@
+# CI for services/feedback-service — owner: KEGNE
+name: ci-feedback
+
+on:
+  push:
+    branches: [develop, main]
+    paths: ["services/feedback-service/**", ".github/workflows/ci-feedback.yml", ".github/workflows/_node-service.yml"]
+  pull_request:
+    paths: ["services/feedback-service/**", ".github/workflows/ci-feedback.yml", ".github/workflows/_node-service.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ci-feedback-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/_node-service.yml
+    with:
+      path: services/feedback-service
+      image: feedback-service
+    secrets: inherit

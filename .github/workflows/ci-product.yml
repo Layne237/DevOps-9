@@ -1,0 +1,26 @@
+# CI for services/product-service — owner: ATANGA
+name: ci-product
+
+on:
+  push:
+    branches: [develop, main]
+    paths: ["services/product-service/**", ".github/workflows/ci-product.yml", ".github/workflows/_node-service.yml"]
+  pull_request:
+    paths: ["services/product-service/**", ".github/workflows/ci-product.yml", ".github/workflows/_node-service.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ci-product-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/_node-service.yml
+    with:
+      path: services/product-service
+      image: product-service
+    secrets: inherit

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#707a6f","on-error":"#ffffff","primary-fixed":"#a6f4b6","on-tertiary-fixed":"#00210d","surface-variant":"#dfe4df","error-container":"#ffdad6","on-surface":"#181d1a","on-secondary-fixed-variant":"#604100","on-secondary":"#ffffff","on-tertiary":"#ffffff","inverse-surface":"#2c322e","inverse-primary":"#8bd79b","on-primary-fixed-variant":"#005227","outline-variant":"#bfc9bd","secondary-fixed-dim":"#ffba3b","on-primary":"#ffffff","primary":"#005226","surface-dim":"#d7dbd6","tertiary-fixed":"#8df9ac","secondary":"#7f5700","surface-container-highest":"#dfe4df","tertiary-container":"#006c37","on-tertiary-fixed-variant":"#005229","surface":"#f6fbf5","secondary-fixed":"#ffdead","on-tertiary-container":"#81eda1","on-background":"#181d1a","surface-container":"#ebefea","on-primary-container":"#9ce9ab","surface-container-lowest":"#ffffff","error":"#ba1a1a","surface-tint":"#1f6c3b","inverse-on-surface":"#edf2ed","tertiary":"#005128","on-surface-variant":"#404940","on-secondary-container":"#6a4800","primary-container":"#1e6b3a","background":"#f6fbf5","on-primary-fixed":"#00210c","secondary-container":"#feb316","tertiary-fixed-dim":"#71dc92","surface-bright":"#f6fbf5","on-error-container":"#93000a","surface-container-high":"#e5e9e4","on-secondary-fixed":"#281900","primary-fixed-dim":"#8bd79b","surface-container-low":"#f0f5f0"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-mobile":"0.75rem","space-lg":"1rem","space-md":"0.75rem","gutter":"1rem","space-sm":"0.5rem","space-xl":"1.5rem","margin-desktop":"2rem","space-xs":"0.25rem","margin":"1rem"},fontFamily:{"title-lg":["Inter"],"price-display":["Epilogue"],"headline-md":["Epilogue"],"title-md":["Inter"],"body-lg":["Inter"],"display-lg":["Epilogue"],"display-lg-mobile":["Epilogue"],"headline-sm":["Epilogue"],"label-md":["Inter"],"label-sm":["Inter"],"label-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Epilogue"]},fontSize:{"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"price-display":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-lg":["17px",{"lineHeight":"26px","fontWeight":"400"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"display-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"label-md":["14px",{"lineHeight":"18px","fontWeight":"500"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"label-lg":["15px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-3"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline-md text-headline-md">A</div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight">AgroLink CM</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Ops Administration</span></div></div><div class="px-3 py-2 bg-surface-container rounded-xl flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-medium">AgriGrid Node CMR</span></div><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded-full font-bold">99.8% OK</span></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary font-bold rounded-xl shadow-[0_4px_12px_rgba(30,107,58,0.08)]"><a aria-current="page" class="flex items-center gap-3 px-3.5 py-3 transition-all duration-150 bg-primary-container text-on-primary font-bold rounded-xl shadow-[0_4px_12px_rgba(30,107,58,0.08)]" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">space_dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="users" href="#"><span class="material-symbols-outlined text-[22px]">group</span><span>Users</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="listings" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span>Listings</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">local_shipping</span><span>Orders</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="reviews" href="#"><span class="material-symbols-outlined text-[22px]">rate_review</span><span>Reviews</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="reports" href="#"><span class="material-symbols-outlined text-[22px]">analytics</span><span>Reports</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="settings" href="#"><span class="material-symbols-outlined text-[22px]">tune</span><span>Settings</span></a></nav></div><div class="flex flex-col gap-3 px-2"><div class="p-3 bg-surface rounded-xl flex items-center justify-between shadow-[0_1px_3px_rgba(31,36,33,0.05)]"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">payments</span><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Settlement Pool</span><span class="font-title-md text-title-md text-on-surface">FCFA 48.2M</span></div></div><span class="material-symbols-outlined text-primary text-[18px]">verified</span></div><div class="flex items-center justify-between text-on-surface-variant px-2"><span class="font-label-sm text-label-sm">Version 2.4.0 (CMR)</span><span class="font-label-sm text-label-sm text-primary font-semibold">Prod Rail</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-6"><div class="flex items-center bg-surface-container rounded-xl px-3 py-1.5 gap-2"><span class="material-symbols-outlined text-primary text-[20px]">pin_drop</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Hub:</span><select class="bg-transparent font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer"><option value="all">All Cameroon Hubs</option><option value="douala">Douala (Littoral)</option><option value="yaounde">Yaoundé (Centre)</option><option value="bafoussam">Bafoussam (West)</option><option value="foumbot">Foumbot (Agri Basin)</option></select></div><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[20px]">search</span><input class="w-96 pl-10 pr-4 py-2 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Search farmer, buyer, FCFA escrow, crop SKU..." type="text"/></div></div><div class="flex items-center gap-4"><div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">API Gateway:</span><span class="font-label-sm text-label-sm text-primary font-bold">Nominal</span></div><div class="relative flex items-center justify-center"><button class="w-10 h-10 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-colors relative" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button></div><div class="flex items-center gap-3 pl-3"><div class="flex flex-col text-right"><span class="font-label-md text-label-md text-on-surface font-bold">Dr. E. Mbarga</span><span class="font-label-sm text-label-sm text-on-surface-variant">Super Administrator</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 px-margin-desktop bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Command & Action Bar -->
+<section class="flex flex-col xl:flex-row xl:items-center justify-between gap-6 pb-8 pt-4">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-3">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Overview &amp; Market Operations</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm uppercase tracking-wider font-bold">Cameroon Hub Central</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="text-on-surface font-medium">USSD 2G Rail Active (*141#)</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">account_balance_wallet</span>
+<span>MoMo &amp; Orange Escrow Synced</span>
+</div>
+<span class="text-outline-variant">•</span>
+<span class="text-outline" id="live-time-indicator">Last batch sync: 3 mins ago (08:42 GMT+1)</span>
+</div>
+</div>
+<!-- Quick Operations Toolbar -->
+<div class="flex items-center flex-wrap gap-3">
+<!-- Timeframe Segmented Control -->
+<div class="flex items-center bg-surface-container-high rounded-xl p-1 gap-1">
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-lowest font-label-sm text-label-sm text-on-surface font-bold shadow-sm transition-all" type="button">Last 7 Days</button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium transition-all" type="button">This Month</button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium transition-all" type="button">Quarterly</button>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-xl font-label-lg text-label-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+<span>Export Audit (CSV)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg transition-all shadow-md" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Deploy Field Agent</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section 1: KPI Metrics Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 pb-8">
+<!-- Card 1: Total Users -->
+<div class="flex flex-col justify-between bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Registered Market Base</span>
+<span class="font-display-lg text-display-lg text-on-surface mt-1 tracking-tight">18,420</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">groups</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex flex-col gap-2">
+<div class="flex items-center gap-1.5 text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+12.4% vs last month</span>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap pt-1">
+<span class="px-2 py-0.5 bg-surface-container rounded-md font-label-sm text-label-sm text-on-surface-variant font-medium">11.2k Farmers</span>
+<span class="px-2 py-0.5 bg-surface-container rounded-md font-label-sm text-label-sm text-on-surface-variant font-medium">6.8k Wholesalers</span>
+<span class="px-2 py-0.5 bg-surface-container rounded-md font-label-sm text-label-sm text-on-surface-variant font-medium">300 Agents</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Active Produce Listings -->
+<div class="flex flex-col justify-between bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Active Harvest Batches</span>
+<span class="font-display-lg text-display-lg text-on-surface mt-1 tracking-tight">3,485</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[26px]">compost</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex flex-col gap-2">
+<div class="flex items-center justify-between text-on-surface font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Est. Market Value:</span>
+<span class="font-title-md text-title-md text-primary font-bold">482 600 000 FCFA</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span>2,940 Active</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span>385 Paused</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span>160 Low Stock</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Orders & Mobile Money Escrow -->
+<div class="flex flex-col justify-between bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Orders This Week</span>
+<span class="font-display-lg text-display-lg text-on-surface mt-1 tracking-tight">1,248</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[26px]">receipt_long</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex flex-col gap-2">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Mobile Escrow Settled:</span>
+<span class="text-primary font-bold">84 500 000 FCFA</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="w-full bg-surface-container rounded-full h-2 mr-3 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 96.2%"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">96.2%</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Pending Verifications (Alert State) -->
+<div class="flex flex-col justify-between bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-error/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-error font-bold uppercase tracking-wider">Action Needed</span>
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+</div>
+<span class="font-display-lg text-display-lg text-on-surface mt-1 tracking-tight">42 Queue</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-error-container/40 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[26px]">gavel</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex flex-col gap-2.5">
+<div class="flex flex-col gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center justify-between">
+<span>28 MINADER Coop Certs</span>
+<span class="font-bold text-on-surface">Urgent</span>
+</div>
+<div class="flex items-center justify-between">
+<span>14 Wholesaler Tax IDs (NUI)</span>
+<span class="text-outline">Douala / YDE</span>
+</div>
+</div>
+<button class="w-full py-2 bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-label-sm font-bold rounded-lg flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span>Review All Badges</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section 2: Visual Insights & Operational Charts -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-8">
+<!-- Chart 1: Daily Orders & Escrow Volume (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Order Velocity &amp; CFA Escrow Flow</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Daily volume across all verified hub consolidation rails</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Settled (FCFA M)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-secondary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Orders Count</span>
+</div>
+</div>
+</div>
+<!-- Line & Area Visualization (Inline SVG) -->
+<div class="relative w-full h-64 pt-2">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 600 220">
+<defs>
+<lineargradient id="primaryAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#005226" stop-opacity="0.28"></stop>
+<stop offset="100%" stop-color="#005226" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="amberLineGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#feb316" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#feb316" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Background lines -->
+<line opacity="0.35" stroke="#bfc9bd" stroke-dasharray="3 3" x1="0" x2="600" y1="20" y2="20"></line>
+<line opacity="0.35" stroke="#bfc9bd" stroke-dasharray="3 3" x1="0" x2="600" y1="70" y2="70"></line>
+<line opacity="0.35" stroke="#bfc9bd" stroke-dasharray="3 3" x1="0" x2="600" y1="120" y2="120"></line>
+<line opacity="0.35" stroke="#bfc9bd" stroke-dasharray="3 3" x1="0" x2="600" y1="170" y2="170"></line>
+<!-- Orders Volume Area (Amber) -->
+<path d="M 20 160 Q 110 135, 190 115 T 310 125 T 410 80 T 500 95 T 580 150 L 580 200 L 20 200 Z" fill="url(#amberLineGrad)"></path>
+<path d="M 20 160 Q 110 135, 190 115 T 310 125 T 410 80 T 500 95 T 580 150" fill="none" stroke="#7f5700" stroke-width="2.5"></path>
+<!-- Financial Escrow Area (Primary Green) -->
+<path d="M 20 145 Q 110 115, 190 85 T 310 98 T 410 40 T 500 62 T 580 125 L 580 200 L 20 200 Z" fill="url(#primaryAreaGrad)"></path>
+<path d="M 20 145 Q 110 115, 190 85 T 310 98 T 410 40 T 500 62 T 580 125" fill="none" stroke="#005226" stroke-linecap="round" stroke-width="3"></path>
+<!-- Data Points -->
+<circle cx="20" cy="145" fill="#005226" r="4"></circle>
+<circle cx="110" cy="115" fill="#005226" r="4"></circle>
+<circle cx="190" cy="85" fill="#005226" r="4"></circle>
+<circle cx="310" cy="98" fill="#005226" r="4"></circle>
+<!-- Highlighted Peak on Friday -->
+<circle class="cursor-pointer" cx="410" cy="40" fill="#005226" r="6" stroke="#ffffff" stroke-width="2"></circle>
+<circle cx="500" cy="62" fill="#005226" r="4"></circle>
+<circle cx="580" cy="125" fill="#005226" r="4"></circle>
+</svg>
+<!-- Peak Day Tagged Marker -->
+<div class="absolute top-2 left-[62%] -translate-x-1/2 bg-surface-container-high px-3 py-1.5 rounded-lg shadow-md flex flex-col items-center pointer-events-none">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fri Peak Trade</span>
+<span class="font-title-md text-title-md text-primary font-bold">245 Orders • 19.8M FCFA</span>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex items-center justify-between pt-4 text-on-surface-variant font-label-sm text-label-sm border-t-0">
+<div class="flex flex-col items-center"><span>Mon</span><span class="text-outline font-normal">140 ord</span></div>
+<div class="flex flex-col items-center"><span>Tue</span><span class="text-outline font-normal">165 ord</span></div>
+<div class="flex flex-col items-center"><span>Wed</span><span class="text-outline font-normal">198 ord</span></div>
+<div class="flex flex-col items-center"><span>Thu</span><span class="text-outline font-normal">182 ord</span></div>
+<div class="flex flex-col items-center text-primary font-bold"><span>Fri</span><span>245 ord</span></div>
+<div class="flex flex-col items-center"><span>Sat</span><span class="text-outline font-normal">210 ord</span></div>
+<div class="flex flex-col items-center"><span>Sun</span><span class="text-outline font-normal">108 ord</span></div>
+</div>
+</div>
+<!-- Chart 2: Top Traded Crops by Volume (5 Cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between pb-4">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Top Commodities Traded</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Aggregated weekly volume &amp; packaging units</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[22px]">bar_chart</span>
+</div>
+<!-- Commodity Rows -->
+<div class="flex flex-col gap-4 py-2">
+<!-- Crop 1: Tomatoes -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<span class="font-bold text-on-surface">Fresh Roma Tomatoes <span class="font-normal text-on-surface-variant">(Foumbot Basin)</span></span>
+<span class="font-bold text-primary">1,420 Crates (38%)</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-3 rounded-full transition-all duration-500" style="width: 38%"></div>
+</div>
+</div>
+<!-- Crop 2: Plantain Corne -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<span class="font-bold text-on-surface">Plantain Corne / Big Horn <span class="font-normal text-on-surface-variant">(Buea / Penja)</span></span>
+<span class="font-bold text-tertiary">980 Bunches (26%)</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+<div class="bg-tertiary-container h-3 rounded-full transition-all duration-500" style="width: 26%"></div>
+</div>
+</div>
+<!-- Crop 3: Manioc -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<span class="font-bold text-on-surface">White Cassava / Manioc <span class="font-normal text-on-surface-variant">(Bafoussam)</span></span>
+<span class="font-bold text-secondary">640 Sacks (17%)</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+<div class="bg-secondary-container h-3 rounded-full transition-all duration-500" style="width: 17%"></div>
+</div>
+</div>
+<!-- Crop 4: Irish Potatoes -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<span class="font-bold text-on-surface">Irish Potatoes <span class="font-normal text-on-surface-variant">(Mbouda Highlands)</span></span>
+<span class="font-bold text-on-surface">410 Sacks (10%)</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+<div class="bg-outline h-3 rounded-full transition-all duration-500" style="width: 10%"></div>
+</div>
+</div>
+<!-- Crop 5: Penja White Pepper IGP -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<span class="font-bold text-on-surface">Penja White Pepper IGP <span class="font-normal text-on-surface-variant">(Moungo)</span></span>
+<span class="font-bold text-secondary font-headline-sm">320 Bags (9%)</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+<div class="bg-secondary-fixed-dim h-3 rounded-full transition-all duration-500" style="width: 9%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 text-on-surface-variant font-label-sm text-label-sm">
+<span>Verified origin traceability: 99.1%</span>
+<button class="text-primary hover:underline font-bold" type="button">View SKU Catalogue</button>
+</div>
+</div>
+</section>
+<!-- Section 3: Cameroon Regional Hubs & Logistics Rail Distribution -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-sm mb-8">
+<div class="flex flex-col md:flex-row md:items-center justify-between pb-6 gap-4">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Cameroon Hub Distribution &amp; Fleet Logistics</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Escrow liquidity by terminal, regional warehouses, and road transit health</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container rounded-xl">
+<span class="material-symbols-outlined text-primary text-[18px]">local_shipping</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">AgriTransit On-Time: 98.4% (Buca / Finexs)</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Hub 1: Douala -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-title-md text-title-md text-on-surface">Douala Hub</span>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded-full font-bold">42% Vol</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Marché Sandaga &amp; Akwa Cold Depot</p>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Weekly Orders:</span>
+<span class="font-bold text-on-surface">510 orders</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Escrow Locked:</span>
+<span class="font-bold text-primary">35.4M FCFA</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2">
+<div class="bg-primary h-1.5 rounded-full" style="width: 42%"></div>
+</div>
+</div>
+</div>
+<!-- Hub 2: Yaoundé -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="font-title-md text-title-md text-on-surface">Yaoundé Hub</span>
+</div>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full font-bold">28% Vol</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Marché Mfoundi &amp; Mvan Agri Depot</p>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Weekly Orders:</span>
+<span class="font-bold text-on-surface">345 orders</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Escrow Locked:</span>
+<span class="font-bold text-tertiary">23.6M FCFA</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2">
+<div class="bg-tertiary h-1.5 rounded-full" style="width: 28%"></div>
+</div>
+</div>
+</div>
+<!-- Hub 3: Bafoussam / Foumbot -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-title-md text-title-md text-on-surface">West Agri Basin</span>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded-full font-bold">20% Vol</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Foumbot Gate &amp; Bafoussam Central</p>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Weekly Orders:</span>
+<span class="font-bold text-on-surface">260 orders</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Escrow Locked:</span>
+<span class="font-bold text-secondary">16.9M FCFA</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 20%"></div>
+</div>
+</div>
+</div>
+<!-- Hub 4: Buea / Limbe -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-outline"></span>
+<span class="font-title-md text-title-md text-on-surface">Southwest Rail</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-full font-bold">10% Vol</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Buea Terminal &amp; Limbe Port Link</p>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Weekly Orders:</span>
+<span class="font-bold text-on-surface">133 orders</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Escrow Locked:</span>
+<span class="font-bold text-on-surface">8.6M FCFA</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2">
+<div class="bg-outline h-1.5 rounded-full" style="width: 10%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Live Operations & Escrow Audit Ledger -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mb-12">
+<!-- Table Header & Controls -->
+<div class="p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-surface-container-lowest">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Recent Operations &amp; Escrow Ledger</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-bold">1,248 Total</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">Real-time settlement states, logistics handshakes, and KYC verifications</span>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Filter Tabs -->
+<div class="flex items-center bg-surface-container rounded-xl p-1 gap-1">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest font-label-sm text-label-sm text-on-surface font-bold shadow-sm" type="button">All Events</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium" type="button">Orders</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium" type="button">KYC &amp; MINADER</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium" type="button">Listings</button>
+</div>
+<!-- Quick Filter Input -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">filter_list</span>
+<input class="pl-9 pr-3 py-1.5 bg-surface-container-low rounded-xl font-label-md text-label-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Filter ledger events..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<th class="py-3 px-5">Ref / Timestamp</th>
+<th class="py-3 px-5">Parties / Entity</th>
+<th class="py-3 px-5">Cargo &amp; Specification</th>
+<th class="py-3 px-5">Escrow Amount</th>
+<th class="py-3 px-5">Channel</th>
+<th class="py-3 px-5">Status</th>
+<th class="py-3 px-5 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-md text-body-md">
+<!-- Row 1: ORD-9021 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary font-bold">#ORD-9021</span>
+<span class="font-label-sm text-label-sm text-outline">4 mins ago</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-bold text-on-surface">Mama Odette Njikam</span>
+<span class="material-symbols-outlined text-[15px] text-primary" title="Verified MINADER Farmer">verified</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Foumbot Basin → Douala Akwa Hub</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">40 Crates Roma Tomatoes</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Grade A Fresh Harvest</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-bold">560 000 FCFA</span>
+<span class="font-label-sm text-label-sm text-outline">14 000 FCFA / crate</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-[14px]">dialpad</span>
+                USSD (*141#)
+              </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Escrow Locked (MoMo)
+              </span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary transition-colors" title="Inspect Order Details" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-lg text-secondary transition-colors" title="Release Escrow" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: VER-4188 -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container/20">
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-error font-bold">#VER-4188</span>
+<span class="font-label-sm text-label-sm text-outline">18 mins ago</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">Coopérative Agricole du Noun</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Registered GIC • 120 Members</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Cooperative Entity Accreditation</span>
+<span class="font-label-sm text-label-sm text-error">Doc: MINADER-AGRI-2024-W</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="font-label-sm text-label-sm text-outline">N/A (KYC Audit)</span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-[14px]">desktop_windows</span>
+                Web Portal
+              </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Action Required
+              </span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-3 py-1.5 bg-primary text-on-primary hover:bg-primary-container rounded-lg font-label-sm text-label-sm font-bold transition-colors" type="button">
+                  Verify GIC
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 3: ORD-9018 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary font-bold">#ORD-9018</span>
+<span class="font-label-sm text-label-sm text-outline">42 mins ago</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">Plantation Penja Terroir</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">→ Hôtel Akwa Palace (Douala)</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">50kg Penja White Pepper IGP</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Speciality Certified Export</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-bold">950 000 FCFA</span>
+<span class="font-label-sm text-label-sm text-outline">19 000 FCFA / kg</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-[14px]">smartphone</span>
+                Android App
+              </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">check</span>
+                Funds Released
+              </span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-2 hover:bg-surface-container rounded-lg text-outline transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-[20px]">receipt</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: LST-3304 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-bold">#LST-3304</span>
+<span class="font-label-sm text-label-sm text-outline">1 hr ago</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">Pa Samuel Forche</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Buea Mountain Agro Hub</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">25 Bunches Plantain Corne</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Direct Farm Gate Listing</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-bold">87 500 FCFA</span>
+<span class="font-label-sm text-label-sm text-outline">3 500 FCFA / bunch</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-[14px]">document_scanner</span>
+                Agent OCR
+              </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Active Listing
+              </span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: ORD-9014 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary font-bold">#ORD-9014</span>
+<span class="font-label-sm text-label-sm text-outline">2 hrs ago</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">Bafoussam Central Depot</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">→ Marché Mokolo (Yaoundé)</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">30 Sacks White Cassava</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Logistics: Buca Voyages Freight</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-bold">270 000 FCFA</span>
+<span class="font-label-sm text-label-sm text-outline">9 000 FCFA / sack</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-[14px]">smartphone</span>
+                Android App
+              </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+                In Transit (En Route)
+              </span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary transition-colors" title="Track Freight GPS" type="button">
+<span class="material-symbols-outlined text-[20px]">pin_drop</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="p-4 bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-label-md text-label-md text-on-surface-variant">
+<span>Showing 1 to 5 of 1,248 total platform records</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-outline opacity-60 cursor-not-allowed" disabled="" type="button">Previous</button>
+<span class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-bold">1</span>
+<button class="px-3 py-1.5 rounded-lg hover:bg-surface-container text-on-surface transition-colors" type="button">2</button>
+<button class="px-3 py-1.5 rounded-lg hover:bg-surface-container text-on-surface transition-colors" type="button">3</button>
+<span class="px-1 text-outline">...</span>
+<button class="px-3 py-1.5 rounded-lg hover:bg-surface-container text-on-surface transition-colors" type="button">250</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-medium" type="button">Next</button>
+</div>
+</div>
+</section>
+<!-- Interactive Scripts for Micro-Interactions -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Small real-time simulation updates
+      const timeIndicator = document.getElementById('live-time-indicator');
+      if (timeIndicator) {
+        const updateSyncTime = () => {
+          const now = new Date();
+          const hours = String(now.getHours()).padStart(2, '0');
+          const mins = String(now.getMinutes()).padStart(2, '0');
+          timeIndicator.textContent = `Last batch sync: Just now (${hours}:${mins} GMT+1)`;
+        };
+        setInterval(updateSyncTime, 60000);
+      }
+    });
+  </script>
+</div></main></div></body></html>

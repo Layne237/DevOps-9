@@ -1,0 +1,27 @@
+# Each folder is reviewed by its owner. scripts/bootstrap-repo.sh replaces the placeholders
+# with real GitHub usernames.
+*                                   @Layne237
+
+/infra/                             @Layne237
+/.github/                           @Layne237
+/services/api-gateway/              @Layne237
+/services/auth-service/             @Layne237
+/services/admin-service/            @Layne237
+/frontend/src/features/auth/        @Layne237
+/frontend/src/features/admin/       @Layne237
+
+/services/product-service/          @Daviddking42
+/services/ocr-service/              @Daviddking42
+/services/ussd-service/             @Daviddking42
+/frontend/src/features/catalog/     @Daviddking42
+/frontend/src/features/ocr/         @Daviddking42
+/frontend/src/features/ussd/        @Daviddking42
+
+/services/order-service/            @kengnemelvine86-prog
+/services/notification-service/     @kengnemelvine86-prog
+/services/feedback-service/         @kengnemelvine86-prog
+/frontend/src/components/           @kengnemelvine86-prog
+/frontend/src/features/orders/      @kengnemelvine86-prog
+/frontend/src/features/seller/      @kengnemelvine86-prog
+/frontend/src/features/notifications/ @kengnemelvine86-prog
+/frontend/src/features/support/     @kengnemelvine86-prog

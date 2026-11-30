@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-high": "#e5e9e4", "primary-fixed": "#a6f4b6", "outline": "#707a6f", "on-tertiary": "#ffffff", "inverse-primary": "#8bd79b", "on-tertiary-container": "#81eda1", "tertiary-container": "#006c37", "tertiary-fixed-dim": "#71dc92", "on-secondary-container": "#6a4800", "secondary": "#7f5700", "on-error-container": "#93000a", "on-tertiary-fixed": "#00210d", "on-surface-variant": "#404940", "on-primary-fixed-variant": "#005227", "on-tertiary-fixed-variant": "#005229", "on-primary-fixed": "#00210c", "surface-container-highest": "#dfe4df", "surface-container": "#ebefea", "surface": "#f6fbf5", "on-surface": "#181d1a", "inverse-on-surface": "#edf2ed", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#8df9ac", "primary": "#005226", "secondary-container": "#feb316", "on-background": "#181d1a", "tertiary": "#005128", "on-secondary-fixed": "#281900", "primary-fixed-dim": "#8bd79b", "outline-variant": "#bfc9bd", "surface-dim": "#d7dbd6", "error": "#ba1a1a", "surface-variant": "#dfe4df", "primary-container": "#1e6b3a", "surface-container-low": "#f0f5f0", "inverse-surface": "#2c322e", "background": "#f6fbf5", "surface-tint": "#1f6c3b", "surface-bright": "#f6fbf5", "on-primary-container": "#9ce9ab", "on-primary": "#ffffff", "on-secondary": "#ffffff", "on-secondary-fixed-variant": "#604100", "secondary-fixed": "#ffdead", "error-container": "#ffdad6", "on-error": "#ffffff", "secondary-fixed-dim": "#ffba3b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter-mobile": "0.75rem", "gutter": "1rem", "margin-desktop": "2rem", "margin": "1rem", "space-xl": "1.5rem", "space-md": "0.75rem", "space-xs": "0.25rem", "space-lg": "1rem", "space-sm": "0.5rem" }, fontFamily: { "label-lg": ["Inter"], "body-md": ["Inter"], "display-lg": ["Epilogue"], "headline-sm": ["Epilogue"], "label-md": ["Inter"], "headline-md": ["Epilogue"], "headline-lg": ["Epilogue"], "label-sm": ["Inter"], "display-lg-mobile": ["Epilogue"], "title-lg": ["Inter"], "body-lg": ["Inter"], "title-md": ["Inter"], "price-display": ["Epilogue"] }, fontSize: { "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "price-display": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Go back" class="min-w-[48px] min-h-[48px] flex items-center justify-center -ml-space-sm text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="Generate a favicon / PWA icon for the agricultural marketplace app 'AgroLink'. The icon features a modern, clean, minimalist agricultural motif: stylized twin green sprouting crop leaves seamlessly forming a link or handshake emblem in crisp warm white and harvest golden amber (#F2A900). CRITICAL: Do NOT draw a rounded rectangle, squircle, or any container shape or border for the icon. The entire image IS the icon. Full-Bleed Background: The background must be a rich, continuous deep forest green gradient (#1E6B3A to #144926) that fills the entire square canvas edge-to-edge with no margins, borders, or framing shapes. Minimalist flat vector symbol placed directly on the full-bleed background, crisp and iconic at 32x32 to 512x512 sizes." class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMfwd_Grs0GaeRYKLMTP5UEAYwpvn9KH7z1qbcx0E9_o6wVwp-JJtsut1ofdBQKS5ssVX99BqtFL1JJD7eC_79N_bJ4T06fKMsDeGniY8ITOuFX-w3a_B_kn37d4TNkhbYKuQAeItnIN66OOQpcgi9xQX2S36jP9m6TOnyprGR31p0mTxXPiuo24TB8M0fVtqqHhAOIJacUAR1JbltRakQ35wHSA-rpBDqp3TS4V5k"/><div class="flex flex-col truncate"><span class="font-label-sm text-label-sm text-primary tracking-wide uppercase leading-tight">AgroLink</span><h1 class="font-title-md text-title-md text-on-surface truncate leading-tight">List New Produce</h1></div></div><div class="flex items-center gap-space-sm shrink-0"><div aria-label="Language switch" class="h-9 bg-surface-container-high rounded-full p-[2px] flex items-center shadow-inner" role="group"><button class="min-w-[44px] h-[32px] px-space-xs rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-[0_1px_4px_rgba(0,0,0,0.06)] flex items-center justify-center font-bold" type="button">EN</button><button class="min-w-[44px] h-[32px] px-space-xs rounded-full text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center justify-center font-medium" type="button">FR</button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full pb-36">
+<!-- Top Progress & Friendly Motivation Banner -->
+<section class="px-margin pt-space-md pb-space-sm flex flex-col gap-space-xs">
+<div class="bg-surface-container rounded-xl p-space-md flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">storefront</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">List Harvest • Vendre</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Instant market access in Douala &amp; Yaoundé</span>
+</div>
+</div>
+<span class="px-space-sm py-1 bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm rounded-full font-bold">100% Escrow</span>
+</div>
+</section>
+<!-- FORM CONTAINER (Strictly one field per row with generous spacing and high tactile ergonomics) -->
+<form class="px-margin flex flex-col gap-space-lg" id="harvest-form" onsubmit="event.preventDefault();">
+<!-- 1. CROP PICKER -->
+<div class="flex flex-col gap-space-xs">
+<label class="flex items-baseline justify-between">
+<span class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span>1. Select Crop</span>
+<span class="text-on-surface-variant font-label-md text-label-md">/ Culture</span>
+</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Required *</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tap your harvest to auto-configure category</span>
+<!-- Horizontal scrolling crop carousel for effortless thumb reach -->
+<div class="flex items-center gap-space-sm overflow-x-auto py-space-xs -mx-margin px-margin" style="scrollbar-width: none;">
+<!-- Crop 1: Tomatoes -->
+<button class="crop-btn active flex flex-col items-center justify-center p-space-sm rounded-xl min-w-[92px] h-[98px] bg-primary text-on-primary shadow-md transition-all shrink-0 text-center" data-crop="tomatoes" onclick="selectCrop('tomatoes', 'Vegetables (Légumes)', 'Crate (Caisse ~25kg)')" type="button">
+<span class="text-[30px] leading-none mb-1">🍅</span>
+<span class="font-label-md text-label-md font-bold leading-tight">Tomatoes</span>
+<span class="font-label-sm text-label-sm text-on-primary-container leading-tight">Tomate</span>
+</button>
+<!-- Crop 2: Plantains -->
+<button class="crop-btn flex flex-col items-center justify-center p-space-sm rounded-xl min-w-[92px] h-[98px] bg-surface-container text-on-surface shadow-sm transition-all shrink-0 text-center" data-crop="plantains" onclick="selectCrop('plantains', 'Fruits (Fruits)', 'Bunch (Régime)')" type="button">
+<span class="text-[30px] leading-none mb-1">🍌</span>
+<span class="font-label-md text-label-md font-bold leading-tight">Plantains</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Plantain</span>
+</button>
+<!-- Crop 3: Irish Potatoes -->
+<button class="crop-btn flex flex-col items-center justify-center p-space-sm rounded-xl min-w-[92px] h-[98px] bg-surface-container text-on-surface shadow-sm transition-all shrink-0 text-center" data-crop="potatoes" onclick="selectCrop('potatoes', 'Tubers &amp; Roots (Tubercules)', 'Bag / Sack (Sac ~50kg/100kg)')" type="button">
+<span class="text-[30px] leading-none mb-1">🥔</span>
+<span class="font-label-md text-label-md font-bold leading-tight">Potatoes</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Pommes</span>
+</button>
+<!-- Crop 4: Cassava -->
+<button class="crop-btn flex flex-col items-center justify-center p-space-sm rounded-xl min-w-[92px] h-[98px] bg-surface-container text-on-surface shadow-sm transition-all shrink-0 text-center" data-crop="cassava" onclick="selectCrop('cassava', 'Tubers &amp; Roots (Tubercules)', 'Bag / Sack (Sac ~50kg/100kg)')" type="button">
+<span class="text-[30px] leading-none mb-1">🌿</span>
+<span class="font-label-md text-label-md font-bold leading-tight">Cassava</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Manioc</span>
+</button>
+<!-- Crop 5: Maize / Corn -->
+<button class="crop-btn flex flex-col items-center justify-center p-space-sm rounded-xl min-w-[92px] h-[98px] bg-surface-container text-on-surface shadow-sm transition-all shrink-0 text-center" data-crop="maize" onclick="selectCrop('maize', 'Cereals &amp; Grains (Céréales)', 'Bag / Sack (Sac ~50kg/100kg)')" type="button">
+<span class="text-[30px] leading-none mb-1">🌽</span>
+<span class="font-label-md text-label-md font-bold leading-tight">Maize</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Maïs</span>
+</button>
+<!-- Crop 6: Peppers -->
+<button class="crop-btn flex flex-col items-center justify-center p-space-sm rounded-xl min-w-[92px] h-[98px] bg-surface-container text-on-surface shadow-sm transition-all shrink-0 text-center" data-crop="peppers" onclick="selectCrop('peppers', 'Spices &amp; Condiments (Épices)', 'Basin (Bassine)')" type="button">
+<span class="text-[30px] leading-none mb-1">🌶️</span>
+<span class="font-label-md text-label-md font-bold leading-tight">Peppers</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Piment</span>
+</button>
+<!-- Crop 7: Onions -->
+<button class="crop-btn flex flex-col items-center justify-center p-space-sm rounded-xl min-w-[92px] h-[98px] bg-surface-container text-on-surface shadow-sm transition-all shrink-0 text-center" data-crop="onions" onclick="selectCrop('onions', 'Vegetables (Légumes)', 'Bag / Sack (Sac ~50kg/100kg)')" type="button">
+<span class="text-[30px] leading-none mb-1">🧅</span>
+<span class="font-label-md text-label-md font-bold leading-tight">Onions</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Oignons</span>
+</button>
+<!-- Crop 8: Green Beans -->
+<button class="crop-btn flex flex-col items-center justify-center p-space-sm rounded-xl min-w-[92px] h-[98px] bg-surface-container text-on-surface shadow-sm transition-all shrink-0 text-center" data-crop="greenbeans" onclick="selectCrop('greenbeans', 'Vegetables (Légumes)', 'Crate (Caisse ~25kg)')" type="button">
+<span class="text-[30px] leading-none mb-1">🫛</span>
+<span class="font-label-md text-label-md font-bold leading-tight">Beans</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Haricots</span>
+</button>
+<!-- Crop 9: Other -->
+<button class="crop-btn flex flex-col items-center justify-center p-space-sm rounded-xl min-w-[92px] h-[98px] bg-surface-container text-on-surface shadow-sm transition-all shrink-0 text-center" data-crop="other" onclick="selectOtherCrop()" type="button">
+<span class="material-symbols-outlined text-[30px] mb-1 text-primary">add_circle</span>
+<span class="font-label-md text-label-md font-bold leading-tight">Other</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">+ Autre</span>
+</button>
+</div>
+<!-- Optional dynamic custom name input if "Other" is tapped -->
+<div class="hidden mt-space-xs" id="other-crop-input">
+<input class="w-full h-14 px-space-md rounded-xl bg-surface-container-lowest text-on-surface font-title-md text-title-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-on-surface-variant/60" placeholder="Enter crop name (e.g. Ndolè, Safou, Macabo)..." type="text"/>
+</div>
+</div>
+<!-- 2. CATEGORY SELECTOR -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs" for="category-select">
+<span>2. Crop Category</span>
+<span class="text-on-surface-variant font-label-md text-label-md">/ Catégorie</span>
+</label>
+<div class="relative w-full">
+<select class="w-full h-14 pl-space-md pr-12 rounded-xl bg-surface-container-lowest text-on-surface font-title-md text-title-md appearance-none shadow-sm focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer" id="category-select">
+<option selected="" value="Vegetables (Légumes)">Vegetables (Légumes)</option>
+<option value="Tubers &amp; Roots (Tubercules)">Tubers &amp; Roots (Tubercules)</option>
+<option value="Fruits (Fruits)">Fruits (Fruits)</option>
+<option value="Cereals &amp; Grains (Céréales)">Cereals &amp; Grains (Céréales)</option>
+<option value="Spices &amp; Condiments (Épices)">Spices &amp; Condiments (Épices)</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-4 text-on-surface-variant pointer-events-none text-[24px]">keyboard_arrow_down</span>
+</div>
+</div>
+<!-- 3. QUANTITY FIELD (Big tactile stepper + direct input) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-title-md text-title-md text-on-surface flex items-center justify-between" for="qty-input">
+<span class="flex items-center gap-space-xs">
+<span>3. Total Harvest Quantity</span>
+<span class="text-on-surface-variant font-label-md text-label-md">/ Quantité</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="unit-echo-label">crates</span>
+</label>
+<div class="flex items-center gap-space-sm w-full">
+<!-- Decrement Button -->
+<button aria-label="Decrease quantity" class="w-14 h-14 rounded-xl bg-surface-container flex items-center justify-center text-on-surface active:bg-surface-container-high transition-colors shrink-0 shadow-sm" onclick="adjustQty(-5)" type="button">
+<span class="material-symbols-outlined text-[28px]">remove</span>
+</button>
+<!-- Direct Large Numeric Input -->
+<div class="relative flex-1">
+<input class="w-full h-14 text-center rounded-xl bg-surface-container-lowest text-primary font-headline-lg text-headline-lg font-bold shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="qty-input" min="1" oninput="calculateTotal()" step="1" type="number" value="50"/>
+</div>
+<!-- Increment Button -->
+<button aria-label="Increase quantity" class="w-14 h-14 rounded-xl bg-surface-container flex items-center justify-center text-on-surface active:bg-surface-container-high transition-colors shrink-0 shadow-sm" onclick="adjustQty(5)" type="button">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</div>
+<!-- Quick presets for rapid batch listing -->
+<div class="flex items-center gap-space-xs pt-1 overflow-x-auto" style="scrollbar-width: none;">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface font-semibold shrink-0" onclick="setQty(10)" type="button">10</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface font-semibold shrink-0" onclick="setQty(25)" type="button">25</button>
+<button class="px-space-md py-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold shrink-0" onclick="setQty(50)" type="button">50 (Default)</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface font-semibold shrink-0" onclick="setQty(100)" type="button">100</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface font-semibold shrink-0" onclick="setQty(250)" type="button">250</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface font-semibold shrink-0" onclick="setQty(500)" type="button">500+</button>
+</div>
+</div>
+<!-- 4. UNIT SELECTOR (Large segmented chips) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span>4. Packaging Unit</span>
+<span class="text-on-surface-variant font-label-md text-label-md">/ Unité d'emballage</span>
+</label>
+<div class="grid grid-cols-1 gap-space-xs" id="unit-group">
+<!-- Crate -->
+<button class="unit-chip active w-full min-h-[52px] px-space-md rounded-xl bg-primary text-on-primary flex items-center justify-between shadow-sm transition-all" onclick="selectUnit(this, 'Crate', 'caisse')" type="button">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-title-md text-title-md font-semibold">Crate (Caisse ~25kg)</span>
+</div>
+<span class="material-symbols-outlined text-[20px] check-icon">check_circle</span>
+</button>
+<!-- Bag / Sack -->
+<button class="unit-chip w-full min-h-[52px] px-space-md rounded-xl bg-surface-container-lowest text-on-surface flex items-center justify-between shadow-sm transition-all" onclick="selectUnit(this, 'Bag', 'sac')" type="button">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">shopping_bag</span>
+<span class="font-title-md text-title-md font-medium">Bag / Sack (Sac ~50kg/100kg)</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-outline-variant check-icon">radio_button_unchecked</span>
+</button>
+<!-- Bunch -->
+<button class="unit-chip w-full min-h-[52px] px-space-md rounded-xl bg-surface-container-lowest text-on-surface flex items-center justify-between shadow-sm transition-all" onclick="selectUnit(this, 'Bunch', 'régime')" type="button">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">eco</span>
+<span class="font-title-md text-title-md font-medium">Bunch (Régime)</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-outline-variant check-icon">radio_button_unchecked</span>
+</button>
+<!-- Basin -->
+<button class="unit-chip w-full min-h-[52px] px-space-md rounded-xl bg-surface-container-lowest text-on-surface flex items-center justify-between shadow-sm transition-all" onclick="selectUnit(this, 'Basin', 'bassine')" type="button">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">bathtub</span>
+<span class="font-title-md text-title-md font-medium">Basin (Bassine)</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-outline-variant check-icon">radio_button_unchecked</span>
+</button>
+<!-- Kg -->
+<button class="unit-chip w-full min-h-[52px] px-space-md rounded-xl bg-surface-container-lowest text-on-surface flex items-center justify-between shadow-sm transition-all" onclick="selectUnit(this, 'Kg', 'kg')" type="button">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">scale</span>
+<span class="font-title-md text-title-md font-medium">Kg (Kilogramme)</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-outline-variant check-icon">radio_button_unchecked</span>
+</button>
+</div>
+</div>
+<!-- 5. PRICE PER UNIT IN FCFA (With real-time total payout calculator) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-title-md text-title-md text-on-surface flex items-center justify-between" for="price-input">
+<span class="flex items-center gap-space-xs">
+<span>5. Price per Unit</span>
+<span class="text-on-surface-variant font-label-md text-label-md">/ Prix unitaire</span>
+</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Standard FCFA</span>
+</label>
+<div class="relative w-full">
+<input class="w-full h-16 pl-space-md pr-28 rounded-xl bg-surface-container-lowest text-primary font-price-display text-price-display shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="price-input" min="100" oninput="calculateTotal()" step="500" type="number" value="14000"/>
+<div class="absolute right-3 top-3 bottom-3 px-space-sm bg-primary-fixed rounded-lg flex items-center justify-center pointer-events-none">
+<span class="font-headline-sm text-headline-sm text-on-primary-fixed font-bold">FCFA</span>
+</div>
+</div>
+<!-- Dynamic Earnings Calculator Card -->
+<div class="mt-1 p-space-md rounded-xl bg-surface-container flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[24px]">payments</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Estimated Total Value (Valeur estimée)</span>
+<span class="font-label-md text-label-md text-on-surface truncate" id="calculation-breakdown">50 crates × 14 000 FCFA</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="total-payout">700 000 FCFA</span>
+</div>
+</div>
+</div>
+<!-- 6. TOWN / FARMING BASIN (Cameroon key hubs) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs" for="town-select">
+<span class="material-symbols-outlined text-primary text-[20px]">location_on</span>
+<span>6. Farm Location</span>
+<span class="text-on-surface-variant font-label-md text-label-md">/ Ville ou Bassin agricole</span>
+</label>
+<div class="relative w-full">
+<select class="w-full h-14 pl-space-md pr-12 rounded-xl bg-surface-container-lowest text-on-surface font-title-md text-title-md appearance-none shadow-sm focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer" id="town-select">
+<option selected="" value="Foumbot (Noun, Ouest)">Foumbot (Noun, Ouest) • Primary Hub</option>
+<option value="Mbouda (Bamboutos, Ouest)">Mbouda (Bamboutos, Ouest)</option>
+<option value="Bafoussam (Mifi, Ouest)">Bafoussam (Mifi, Ouest)</option>
+<option value="Buea (Fako, South West)">Buea (Fako, South West)</option>
+<option value="Njombé (Moungo, Littoral)">Njombé (Moungo, Littoral)</option>
+<option value="Penja (Moungo, Littoral)">Penja (Moungo, Littoral)</option>
+<option value="Bamenda (Mezam, North West)">Bamenda (Mezam, North West)</option>
+<option value="Yaoundé (Centre)">Yaoundé (Centre)</option>
+<option value="Douala (Littoral)">Douala (Littoral)</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-4 text-on-surface-variant pointer-events-none text-[24px]">pin_drop</span>
+</div>
+</div>
+<!-- 7. HARVEST DATE (Quick presets + calendar input) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+<span>7. Harvest Date</span>
+<span class="text-on-surface-variant font-label-md text-label-md">/ Date de récolte</span>
+</label>
+<!-- Preset Pills -->
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="min-h-[50px] px-space-md rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs shadow-sm transition-all" id="date-today-btn" onclick="setDatePreset('today')" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Today (Aujourd'hui)</span>
+</button>
+<button class="min-h-[50px] px-space-md rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg font-medium flex items-center justify-center gap-space-xs shadow-sm transition-all" id="date-tomorrow-btn" onclick="setDatePreset('tomorrow')" type="button">
+<span class="material-symbols-outlined text-[18px]">wb_twilight</span>
+<span>Tomorrow (Demain)</span>
+</button>
+</div>
+<!-- Specific Custom Date Picker Input -->
+<div class="relative w-full mt-1">
+<input class="w-full h-14 pl-space-md pr-12 rounded-xl bg-surface-container-lowest text-on-surface font-title-md text-title-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer" id="custom-date-picker" type="date"/>
+<span class="material-symbols-outlined absolute right-4 top-4 text-on-surface-variant pointer-events-none text-[22px]">event</span>
+</div>
+</div>
+<!-- 8. ADD UP TO 4 PHOTOS (Tactile upload grid with visual preview and status) -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">photo_camera</span>
+<span>8. Photos of Harvest</span>
+<span class="text-on-surface-variant font-label-md text-label-md">/ Photos (0/4)</span>
+</label>
+<span class="font-label-sm text-label-sm text-primary font-bold">1st is Hero Cover</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Real farm photos increase buyers' trust and escrow payout speed</span>
+<!-- 4 Photo Grid -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<!-- Slot 1: Active Mocked Upload (Hero Photo) -->
+<div class="relative aspect-square rounded-xl overflow-hidden shadow-sm bg-surface-container flex flex-col justify-end group">
+<img class="w-full h-full object-cover" data-alt="High quality fresh red ripe Cameroon round tomatoes piled in a clean wooden harvesting crate under natural tropical sunlight in an agricultural field in Foumbot West Region Cameroon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk23xPciwgY_ZDwyJRgdcGItErK6w3vhXVrfpPfd-ef_cvhFaWD36yBdRnwjUrweJC93003Cy_jhsJqZCcLpre7WUYWPTacW2N1nNoup_vT9fewWAzDgw581RfcJkAxsc0db0IgBgHy2Se_V12vOoBN9dTzGT3ObOWNFCyrE_5tUdS5rsSCxl-CcdwGsyI7Vr_TktHzSIDPo7RCz8OWVTYPlZO-oinzijWiKxOxoFX"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">star</span>
+<span>Cover Photo</span>
+</div>
+<div class="relative p-2 flex items-center justify-between text-on-primary z-10">
+<span class="font-label-sm text-label-sm font-semibold truncate">Crate_01.jpg</span>
+<button aria-label="Remove photo" class="w-8 h-8 rounded-full bg-error text-on-error flex items-center justify-center shadow-md" onclick="removePhoto(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Slot 2: Add Photo Slot -->
+<label class="aspect-square rounded-xl bg-surface-container flex flex-col items-center justify-center p-space-sm text-center cursor-pointer active:scale-95 transition-all shadow-sm">
+<input accept="image/*" class="hidden" onchange="simulateUpload(this)" type="file"/>
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center mb-1 shadow-sm">
+<span class="material-symbols-outlined text-[26px]">add_a_photo</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-on-surface">+ Add Photo</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Photo 2</span>
+</label>
+<!-- Slot 3: Empty Slot -->
+<label class="aspect-square rounded-xl bg-surface-container flex flex-col items-center justify-center p-space-sm text-center cursor-pointer active:scale-95 transition-all shadow-sm">
+<input accept="image/*" class="hidden" onchange="simulateUpload(this)" type="file"/>
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface-variant flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant">+ Ajouter</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Photo 3</span>
+</label>
+<!-- Slot 4: Empty Slot -->
+<label class="aspect-square rounded-xl bg-surface-container flex flex-col items-center justify-center p-space-sm text-center cursor-pointer active:scale-95 transition-all shadow-sm">
+<input accept="image/*" class="hidden" onchange="simulateUpload(this)" type="file"/>
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface-variant flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant">+ Ajouter</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Photo 4</span>
+</label>
+</div>
+</div>
+<!-- Verified Farmer Escrow Notice Card -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">AgroLink Trade Protection</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Buyer funds are deposited directly into AgroLink escrow before harvest dispatch. Direct MoMo / Orange Money payout guaranteed upon arrival inspection.</span>
+</div>
+</div>
+</form>
+<!-- 9. STICKY BOTTOM PUBLISH CTA BAR -->
+<aside class="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md px-margin py-space-md pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)] flex flex-col gap-space-xs">
+<button class="w-full h-14 rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-sm shadow-md active:bg-primary-container transition-all" onclick="submitHarvest()" type="button">
+<span>Publish Harvest • Publier</span>
+<span class="material-symbols-outlined text-[24px]">arrow_forward</span>
+</button>
+<div class="flex items-center justify-center gap-space-xs text-center">
+<span class="material-symbols-outlined text-secondary text-[16px]">lock</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Listed directly to verified bulk buyers in Douala &amp; Yaoundé</span>
+</div>
+</aside>
+<!-- Success Notification Toast (Hidden by default) -->
+<div class="fixed top-20 left-4 right-4 z-50 p-space-md rounded-xl bg-primary text-on-primary shadow-xl flex items-center justify-between transition-all transform -translate-y-32 opacity-0 duration-300 pointer-events-none" id="publish-toast">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[28px] text-primary-fixed">check_circle</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold">Harvest Published!</span>
+<span class="font-label-sm text-label-sm text-on-primary-container">Notifying 42 buyers in Douala &amp; Yaoundé...</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-primary/70">close</span>
+</div>
+</div>
+<script>
+  let currentCrop = 'tomatoes';
+  let currentUnitName = 'Crate';
+  let currentUnitFr = 'caisse';
+
+  // Format currency with spaces (e.g. 700 000 FCFA)
+  function formatFCFA(val) {
+    return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+  }
+
+  // Real-time Total Calculation
+  function calculateTotal() {
+    const qtyInput = document.getElementById('qty-input');
+    const priceInput = document.getElementById('price-input');
+    const totalElem = document.getElementById('total-payout');
+    const breakdownElem = document.getElementById('calculation-breakdown');
+
+    const qty = Math.max(1, parseFloat(qtyInput.value) || 0);
+    const price = Math.max(0, parseFloat(priceInput.value) || 0);
+    const total = qty * price;
+
+    totalElem.textContent = formatFCFA(total);
+    breakdownElem.textContent = `${qty} ${currentUnitName.toLowerCase()}s × ${formatFCFA(price)}`;
+  }
+
+  // Adjust numeric stepper
+  function adjustQty(delta) {
+    const qtyInput = document.getElementById('qty-input');
+    let currentVal = parseInt(qtyInput.value, 10) || 0;
+    currentVal = Math.max(1, currentVal + delta);
+    qtyInput.value = currentVal;
+    calculateTotal();
+  }
+
+  // Quick preset buttons
+  function setQty(val) {
+    const qtyInput = document.getElementById('qty-input');
+    qtyInput.value = val;
+    calculateTotal();
+  }
+
+  // Crop Selector logic with auto-matching category
+  function selectCrop(cropKey, categoryName, defaultUnit) {
+    currentCrop = cropKey;
+    document.querySelectorAll('.crop-btn').forEach(btn => {
+      if (btn.getAttribute('data-crop') === cropKey) {
+        btn.classList.remove('bg-surface-container', 'text-on-surface');
+        btn.classList.add('bg-primary', 'text-on-primary', 'active');
+      } else {
+        btn.classList.remove('bg-primary', 'text-on-primary', 'active');
+        btn.classList.add('bg-surface-container', 'text-on-surface');
+      }
+    });
+
+    const otherInput = document.getElementById('other-crop-input');
+    if (otherInput) otherInput.classList.add('hidden');
+
+    // Auto-preselect category
+    const catSelect = document.getElementById('category-select');
+    if (catSelect && categoryName) {
+      catSelect.value = categoryName;
+    }
+  }
+
+  function selectOtherCrop() {
+    document.querySelectorAll('.crop-btn').forEach(btn => {
+      if (btn.getAttribute('data-crop') === 'other') {
+        btn.classList.remove('bg-surface-container', 'text-on-surface');
+        btn.classList.add('bg-primary', 'text-on-primary', 'active');
+      } else {
+        btn.classList.remove('bg-primary', 'text-on-primary', 'active');
+        btn.classList.add('bg-surface-container', 'text-on-surface');
+      }
+    });
+    const otherInput = document.getElementById('other-crop-input');
+    if (otherInput) {
+      otherInput.classList.remove('hidden');
+      otherInput.querySelector('input').focus();
+    }
+  }
+
+  // Unit Selector Logic
+  function selectUnit(chipElem, unitEn, unitFr) {
+    currentUnitName = unitEn;
+    currentUnitFr = unitFr;
+
+    document.querySelectorAll('.unit-chip').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-on-primary', 'active');
+      btn.classList.add('bg-surface-container-lowest', 'text-on-surface');
+      const icon = btn.querySelector('.check-icon');
+      if (icon) {
+        icon.textContent = 'radio_button_unchecked';
+        icon.classList.remove('text-on-primary');
+        icon.classList.add('text-outline-variant');
+      }
+    });
+
+    chipElem.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+    chipElem.classList.add('bg-primary', 'text-on-primary', 'active');
+    const activeIcon = chipElem.querySelector('.check-icon');
+    if (activeIcon) {
+      activeIcon.textContent = 'check_circle';
+      activeIcon.classList.remove('text-outline-variant');
+      activeIcon.classList.add('text-on-primary');
+    }
+
+    // Update echo label
+    const echo = document.getElementById('unit-echo-label');
+    if (echo) echo.textContent = unitEn.toLowerCase() + 's';
+
+    calculateTotal();
+  }
+
+  // Date Preset Switcher
+  function setDatePreset(type) {
+    const todayBtn = document.getElementById('date-today-btn');
+    const tomorrowBtn = document.getElementById('date-tomorrow-btn');
+    const datePicker = document.getElementById('custom-date-picker');
+    const now = new Date();
+
+    if (type === 'today') {
+      todayBtn.className = 'min-h-[50px] px-space-md rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs shadow-sm transition-all';
+      tomorrowBtn.className = 'min-h-[50px] px-space-md rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg font-medium flex items-center justify-center gap-space-xs shadow-sm transition-all';
+      datePicker.value = now.toISOString().split('T')[0];
+    } else {
+      tomorrowBtn.className = 'min-h-[50px] px-space-md rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs shadow-sm transition-all';
+      todayBtn.className = 'min-h-[50px] px-space-md rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg font-medium flex items-center justify-center gap-space-xs shadow-sm transition-all';
+      const tomorrow = new Date(now);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      datePicker.value = tomorrow.toISOString().split('T')[0];
+    }
+  }
+
+  // Initialize today's date into picker
+  document.addEventListener('DOMContentLoaded', () => {
+    const datePicker = document.getElementById('custom-date-picker');
+    if (datePicker) {
+      datePicker.value = new Date().toISOString().split('T')[0];
+    }
+    calculateTotal();
+  });
+
+  // Mock Photo interaction
+  function removePhoto(btn) {
+    const card = btn.closest('.aspect-square');
+    if (card) {
+      card.innerHTML = `
+        <label class="w-full h-full flex flex-col items-center justify-center p-space-sm text-center cursor-pointer">
+          <input type="file" accept="image/*" class="hidden" onchange="simulateUpload(this)" />
+          <div class="w-12 h-12 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center mb-1 shadow-sm">
+            <span class="material-symbols-outlined text-[26px]">add_a_photo</span>
+          </div>
+          <span class="font-label-md text-label-md font-bold text-on-surface">+ Add Photo</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Hero Slot</span>
+        </label>
+      `;
+    }
+  }
+
+  function simulateUpload(input) {
+    if (input.files && input.files[0]) {
+      const parent = input.closest('label');
+      if (parent) {
+        parent.classList.remove('bg-surface-container');
+        parent.classList.add('bg-surface-container-high');
+        parent.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center p-2 text-center text-primary">
+            <span class="material-symbols-outlined text-[32px] animate-spin mb-1">sync</span>
+            <span class="font-label-sm text-label-sm font-bold">Uploaded!</span>
+          </div>
+        `;
+      }
+    }
+  }
+
+  // Publish Toast
+  function submitHarvest() {
+    const toast = document.getElementById('publish-toast');
+    if (toast) {
+      toast.classList.remove('-translate-y-32', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('-translate-y-32', 'opacity-0');
+      }, 4000);
+    }
+  }
+</script></main></body></html>

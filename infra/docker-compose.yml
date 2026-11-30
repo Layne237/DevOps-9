@@ -1,0 +1,189 @@
+# AgroLink — local and staging stack.
+# Start everything:   docker compose -f infra/docker-compose.yml up -d --build
+# Gateway (web + API): http://localhost:8080   Grafana: http://localhost:3000   RabbitMQ UI: http://localhost:15672
+name: agrolink
+
+x-node-service: &node-service
+  restart: unless-stopped
+  env_file:
+    - path: ../.env
+      required: false
+  depends_on:
+    postgres: { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
+  networks: [agrolink]
+
+services:
+  # ---------- edge ----------
+  api-gateway:
+    build: ../services/api-gateway
+    image: ${REGISTRY:-ghcr.io/layne237/devops-9}/api-gateway:${IMAGE_TAG:-local}
+    ports: ["8080:8080"]
+    restart: unless-stopped
+    networks: [agrolink]
+
+  frontend:
+    build: ../frontend
+    image: ${REGISTRY:-ghcr.io/layne237/devops-9}/frontend:${IMAGE_TAG:-local}
+    restart: unless-stopped
+    networks: [agrolink]
+
+  # ---------- microservices ----------
+
+  auth-service:
+    <<: *node-service
+    build: ../services/auth-service
+    image: ${REGISTRY:-ghcr.io/layne237/devops-9}/auth-service:${IMAGE_TAG:-local}
+    environment:
+      PORT: 3001
+      SERVICE_NAME: auth-service
+      DATABASE_URL: postgresql://${POSTGRES_USER:-agrolink}:${POSTGRES_PASSWORD:-agrolink}@postgres:5432/auth_db
+
+  product-service:
+    <<: *node-service
+    build: ../services/product-service
+    image: ${REGISTRY:-ghcr.io/layne237/devops-9}/product-service:${IMAGE_TAG:-local}
+    environment:
+      PORT: 3002
+      SERVICE_NAME: product-service
+      DATABASE_URL: postgresql://${POSTGRES_USER:-agrolink}:${POSTGRES_PASSWORD:-agrolink}@postgres:5432/product_db
+
+  order-service:
+    <<: *node-service
+    build: ../services/order-service
+    image: ${REGISTRY:-ghcr.io/layne237/devops-9}/order-service:${IMAGE_TAG:-local}
+    environment:
+      PORT: 3003
+      SERVICE_NAME: order-service
+      DATABASE_URL: postgresql://${POSTGRES_USER:-agrolink}:${POSTGRES_PASSWORD:-agrolink}@postgres:5432/order_db
+
+  notification-service:
+    <<: *node-service
+    build: ../services/notification-service
+    image: ${REGISTRY:-ghcr.io/layne237/devops-9}/notification-service:${IMAGE_TAG:-local}
+    environment:
+      PORT: 3004
+      SERVICE_NAME: notification-service
+      DATABASE_URL: postgresql://${POSTGRES_USER:-agrolink}:${POSTGRES_PASSWORD:-agrolink}@postgres:5432/notification_db
+
+  ussd-service:
+    <<: *node-service
+    build: ../services/ussd-service
+    image: ${REGISTRY:-ghcr.io/layne237/devops-9}/ussd-service:${IMAGE_TAG:-local}
+    environment:
+      PORT: 3005
+      SERVICE_NAME: ussd-service
+      REDIS_URL: redis://redis:6379
+
+  feedback-service:
+    <<: *node-service
+    build: ../services/feedback-service
+    image: ${REGISTRY:-ghcr.io/layne237/devops-9}/feedback-service:${IMAGE_TAG:-local}
+    environment:
+      PORT: 3006
+      SERVICE_NAME: feedback-service
+      DATABASE_URL: postgresql://${POSTGRES_USER:-agrolink}:${POSTGRES_PASSWORD:-agrolink}@postgres:5432/feedback_db
+
+  admin-service:
+    <<: *node-service
+    build: ../services/admin-service
+    image: ${REGISTRY:-ghcr.io/layne237/devops-9}/admin-service:${IMAGE_TAG:-local}
+    environment:
+      PORT: 3007
+      SERVICE_NAME: admin-service
+      DATABASE_URL: postgresql://${POSTGRES_USER:-agrolink}:${POSTGRES_PASSWORD:-agrolink}@postgres:5432/admin_db
+
+  ocr-service:
+    <<: *node-service
+    build: ../services/ocr-service
+    image: ${REGISTRY:-ghcr.io/layne237/devops-9}/ocr-service:${IMAGE_TAG:-local}
+    environment:
+      PORT: 8000
+      SERVICE_NAME: ocr-service
+
+  # ---------- data and messaging ----------
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-agrolink}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agrolink}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-agrolink}"]
+      interval: 5s
+      retries: 10
+    networks: [agrolink]
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-agrolink}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-agrolink}
+    ports: ["15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 10
+    networks: [agrolink]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks: [agrolink]
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-agrolink}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-agrolink123}
+    ports: ["9001:9001"]
+    volumes: [miniodata:/data]
+    networks: [agrolink]
+
+  # ---------- monitoring ----------
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["9090:9090"]
+    networks: [agrolink]
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    networks: [agrolink]
+
+  loki:
+    image: grafana/loki:3.2.1
+    restart: unless-stopped
+    networks: [agrolink]
+
+  promtail:
+    image: grafana/promtail:3.2.1
+    restart: unless-stopped
+    command: -config.file=/etc/promtail/promtail.yml
+    volumes:
+      - ./monitoring/promtail.yml:/etc/promtail/promtail.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [agrolink]
+
+networks:
+  agrolink: {}
+
+volumes:
+  pgdata: {}
+  miniodata: {}

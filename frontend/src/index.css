@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+/* AgroLink design tokens, taken from the Stitch export (docs/design/stitch/DESIGN.md). */
+@theme {
+  --color-primary: #1e6b3a;
+  --color-primary-dark: #16502b;
+  --color-primary-soft: #e8f5e9;
+  --color-accent: #f2a900;
+  --color-accent-soft: #fef6e0;
+  --color-canvas: #faf7f0;
+  --color-surface: #ffffff;
+  --color-ink: #1f2421;
+  --color-muted: #5e6660;
+  --color-line: #e2ddd5;
+  --color-success: #2e9e5b;
+  --color-danger: #d64545;
+
+  --font-display: 'Epilogue', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --radius-xl: 0.75rem;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans;
+  font-size: 15px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

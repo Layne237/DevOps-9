@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary":"#005128","surface-container-lowest":"#ffffff","inverse-primary":"#8bd79b","surface":"#f6fbf5","secondary":"#7f5700","secondary-fixed-dim":"#ffba3b","on-tertiary-container":"#81eda1","inverse-surface":"#2c322e","on-surface-variant":"#404940","surface-container-high":"#e5e9e4","on-secondary":"#ffffff","tertiary-fixed":"#8df9ac","surface-container":"#ebefea","on-primary":"#ffffff","inverse-on-surface":"#edf2ed","surface-dim":"#d7dbd6","primary-container":"#1e6b3a","on-secondary-container":"#6a4800","secondary-fixed":"#ffdead","on-secondary-fixed-variant":"#604100","outline-variant":"#bfc9bd","tertiary-fixed-dim":"#71dc92","on-error-container":"#93000a","on-tertiary-fixed":"#00210d","error-container":"#ffdad6","primary":"#005226","on-tertiary-fixed-variant":"#005229","on-primary-fixed-variant":"#005227","outline":"#707a6f","on-error":"#ffffff","on-primary-fixed":"#00210c","on-background":"#181d1a","surface-variant":"#dfe4df","primary-fixed-dim":"#8bd79b","on-surface":"#181d1a","surface-container-highest":"#dfe4df","on-secondary-fixed":"#281900","secondary-container":"#feb316","surface-container-low":"#f0f5f0","error":"#ba1a1a","on-primary-container":"#9ce9ab","primary-fixed":"#a6f4b6","background":"#f6fbf5","tertiary-container":"#006c37","surface-bright":"#f6fbf5","surface-tint":"#1f6c3b","on-tertiary":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-lg":"1rem","gutter":"1rem","gutter-mobile":"0.75rem","space-xs":"0.25rem","margin":"1rem","margin-desktop":"2rem","space-xl":"1.5rem","space-md":"0.75rem","space-sm":"0.5rem"},fontFamily:{"body-md":["Inter"],"headline-lg":["Epilogue"],"label-md":["Inter"],"label-sm":["Inter"],"title-lg":["Inter"],"headline-sm":["Epilogue"],"display-lg":["Epilogue"],"price-display":["Epilogue"],"body-lg":["Inter"],"headline-md":["Epilogue"],"display-lg-mobile":["Epilogue"],"label-lg":["Inter"],"title-md":["Inter"]},fontSize:{"body-md":["15px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","fontWeight":"700"}],"label-md":["14px",{"lineHeight":"18px","fontWeight":"500"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"price-display":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-lg":["17px",{"lineHeight":"26px","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"700"}],"display-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-lg":["15px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-20 px-gutter-mobile flex flex-col justify-center gap-space-xs"><div class="flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="AgroLink Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBfSdaT8V85QMaOgi0R4-4r8r_mGQls9_CRLBi1mPnI8VuRJNRHrmSv_Yg0yykUMysbViv1VG6qLYa4RwjeOqj-lVmjpshosXQXZB1VpzpcDz4yl90RA5bu-6h4h2jghNApP-OHSYAu7cSOUSdSA1xT0QdZg9PoPj0aHdnC4g4fukCTz2fJQ1W_d759oh8GCXsJCFW--mZfl3xLDQFzpLMQh-sKxCIOlYtYKSpIoAu9Jw"/><span class="font-headline-sm text-headline-sm text-primary-container tracking-tight">AgroLink</span><span class="hidden">Sell Produce</span></div><div class="flex items-center gap-space-sm"><div class="bg-surface-container-high rounded-full p-0.5 flex items-center h-8"><button class="h-7 min-w-[32px] px-space-xs rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-[0_1px_3px_rgba(31,36,33,0.08)] flex items-center justify-center" type="button">EN</button><button class="h-7 min-w-[32px] px-space-xs rounded-full text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center" type="button">FR</button></div><div class="relative min-w-[48px] min-h-[48px] flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM1fM15yNgb3jPquic6qmGuTRmOJW3QAouVLv4Nqz3iibqoKLWlJoPB3Hk_yWHp3TPjYcgw_P7VriIfQd7nNp4Dio-zQndAD2Jk1S8rwUKaMDF3IK8eldAi8qr0fc40I6QgGO3GfwxmV2WEken9tEqeSVnlEeqMrZ5O7ed5camgTiPIdLUfomEvs3qRbAseL8thoFI5Fncvjszcwx262aMKVaNWS-of03Hc_yu7ByS"/><span class="absolute top-2 right-2 w-2.5 h-2.5 bg-primary rounded-full ring-2 ring-surface-container-lowest"></span></div></div></div><div class="flex items-center justify-between"><button class="inline-flex items-center gap-space-xs min-h-[48px] px-space-xs -ml-space-xs text-on-surface-variant hover:text-on-surface" type="button"><span class="material-symbols-outlined text-primary text-[18px]">location_on</span><span class="font-label-sm text-label-sm font-semibold text-on-surface">Douala / Littoral</span><span class="material-symbols-outlined text-[16px]">expand_more</span></button><span class="font-label-sm text-label-sm text-secondary font-semibold bg-secondary-fixed/50 px-space-sm py-0.5 rounded-full">Cameroon Hub</span></div></div></header><main class="flex flex-col relative w-full pt-20 pb-20 bg-surface min-h-screen"><div class="flex flex-col w-full pb-12">
+<!-- Top Greeting & Reassurance Banner -->
+<section class="px-gutter-mobile py-space-sm">
+<div class="bg-primary text-on-primary rounded-xl p-space-lg shadow-sm relative overflow-hidden">
+<!-- Decorative background harvest ring -->
+<div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-primary-fixed-dim/10 pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container-lowest/15 text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+            Zero Broker Fee (0% Commission)
+          </span>
+<span class="font-label-sm text-label-sm text-on-primary/80">Cameroun Hub</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-primary tracking-tight mt-1">
+          List Your Harvest <span class="block font-title-md text-title-md text-on-primary-container font-normal">Vendez votre récolte</span>
+</h1>
+<p class="font-body-md text-body-md text-on-primary/90 mt-1 leading-snug">
+          Reach 15,000+ verified urban bulk buyers and restaurants directly in Douala, Yaoundé & beyond.
+        </p>
+</div>
+</div>
+</section>
+<!-- Step Progress Indicator -->
+<section class="px-gutter-mobile py-space-xs">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-xs">
+<!-- Step 1 (Active) -->
+<div class="flex items-center gap-2 flex-1 min-w-0">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md shrink-0 shadow-sm">
+            1
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold text-primary truncate">1. Produce</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant truncate">Détails récolte</span>
+</div>
+</div>
+<span class="h-0.5 w-4 bg-outline-variant shrink-0"></span>
+<!-- Step 2 -->
+<div class="flex items-center gap-2 flex-1 min-w-0 opacity-70">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">
+            2
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface truncate">2. Price</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant truncate">Prix & Unité</span>
+</div>
+</div>
+<span class="h-0.5 w-4 bg-outline-variant shrink-0"></span>
+<!-- Step 3 -->
+<div class="flex items-center gap-2 flex-1 min-w-0 opacity-70">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">
+            3
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface truncate">3. Pickup</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant truncate">Lieu départ</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Produce Selection Grid -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-sm">
+<div class="flex items-baseline justify-between">
+<label class="font-title-md text-title-md text-on-surface">
+        1. Select Produce Type <span class="font-body-md text-body-md text-on-surface-variant font-normal">(Type de produit)</span>
+</label>
+<span class="font-label-sm text-label-sm text-primary font-bold">Required</span>
+</div>
+<!-- Visual selection cards with high touch footprint -->
+<div class="grid grid-cols-2 gap-space-sm" id="produce-selector">
+<!-- Plantain (Selected Default) -->
+<button class="produce-chip group relative flex flex-col items-start p-space-md rounded-xl bg-primary-fixed/25 text-left shadow-sm min-h-[96px] justify-between transition-all" data-crop="plantain" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">eco</span>
+</span>
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center chip-check">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0 mt-2">
+<span class="font-title-md text-title-md text-primary font-bold">Plantain</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Régimes de plantain</span>
+</div>
+</button>
+<!-- Cassava -->
+<button class="produce-chip group relative flex flex-col items-start p-space-md rounded-xl bg-surface-container-lowest text-left shadow-sm min-h-[96px] justify-between transition-all" data-crop="cassava" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">nutrition</span>
+</span>
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-transparent flex items-center justify-center chip-check">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0 mt-2">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Cassava</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Manioc frais</span>
+</div>
+</button>
+<!-- Tomatoes -->
+<button class="produce-chip group relative flex flex-col items-start p-space-md rounded-xl bg-surface-container-lowest text-left shadow-sm min-h-[96px] justify-between transition-all" data-crop="tomatoes" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">egg</span>
+</span>
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-transparent flex items-center justify-center chip-check">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0 mt-2">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Tomatoes</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tomates de Foumbot</span>
+</div>
+</button>
+<!-- Irish Potatoes -->
+<button class="produce-chip group relative flex flex-col items-start p-space-md rounded-xl bg-surface-container-lowest text-left shadow-sm min-h-[96px] justify-between transition-all" data-crop="potatoes" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">grain</span>
+</span>
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-transparent flex items-center justify-center chip-check">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0 mt-2">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Irish Potatoes</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pommes de terre</span>
+</div>
+</button>
+<!-- Maize -->
+<button class="produce-chip group relative flex flex-col items-start p-space-md rounded-xl bg-surface-container-lowest text-left shadow-sm min-h-[96px] justify-between transition-all" data-crop="maize" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">grass</span>
+</span>
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-transparent flex items-center justify-center chip-check">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0 mt-2">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Maize / Corn</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Maïs sec ou frais</span>
+</div>
+</button>
+<!-- Beans / Other -->
+<button class="produce-chip group relative flex flex-col items-start p-space-md rounded-xl bg-surface-container-lowest text-left shadow-sm min-h-[96px] justify-between transition-all" data-crop="other" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">category</span>
+</span>
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-transparent flex items-center justify-center chip-check">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0 mt-2">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Beans / Autre</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Haricots ou autre</span>
+</div>
+</button>
+</div>
+</section>
+<!-- Photo Upload Farm Section -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-xs">
+<label class="font-title-md text-title-md text-on-surface flex items-center justify-between">
+<span>2. Take Produce Photos <span class="font-body-md text-body-md text-on-surface-variant font-normal">(Photos du champ)</span></span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Boosts inquiries 3x</span>
+</label>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Upload Drop Zone / Camera Action -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col items-center justify-center text-center gap-space-sm min-h-[140px] relative">
+<div class="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[30px]">photo_camera</span>
+</div>
+<div class="flex flex-col items-center">
+<p class="font-title-md text-title-md text-on-surface font-semibold">Take Photo or Upload</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-center max-w-[280px]">
+            Show produce clearly under natural sunlight or stacked in farm crates.
+          </p>
+</div>
+<div class="flex items-center gap-space-sm w-full mt-1">
+<button class="h-[48px] flex-1 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 shadow-sm active:bg-primary-container" type="button">
+<span class="material-symbols-outlined text-[20px]">add_a_photo</span>
+            Open Camera
+          </button>
+<button class="h-[48px] px-space-md rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 min-w-[48px] active:bg-surface-variant" type="button">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+            Gallery
+          </button>
+</div>
+</div>
+<!-- Live Photo Preview Strip -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Uploaded photos (1/4):</span>
+<div class="flex items-center gap-space-sm overflow-x-auto pb-1">
+<div class="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Close up photograph of vibrant green Cameroon plantain bunches stacked fresh from harvest in Buea mountain soil, bright morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbFD2ktDJcRoif_68Gj3BsLmFMW9a_6d232fe5nDUvSh9xW7YX6dVvPdmpfltwoQpH5d3zUDhlvWjIpW1klsMn2q07Q6njckVyAPyAEtsEWWDstEnz_jpXJiUFJApj0w09B3XJMArbgqt_0R5R4OYmUkEQ_WcF2MuRZidKdAcF9D5zeG6JzlVDhKs2fDhiuzj2cjgtdJnG6bVfvgPutDwF-hOHD5F2MMV9MDF6iNQu"/>
+<button class="absolute top-1 right-1 w-6 h-6 rounded-full bg-inverse-surface/80 text-inverse-on-surface flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+<span class="absolute bottom-0 inset-x-0 bg-primary/90 text-on-primary text-[10px] font-bold text-center py-0.5">Cover</span>
+</div>
+<div class="w-20 h-20 rounded-lg bg-surface-container-low flex flex-col items-center justify-center text-on-surface-variant shrink-0 min-h-[48px] min-w-[48px]">
+<span class="material-symbols-outlined text-[22px]">add</span>
+<span class="text-[11px] font-label-sm">Photo 2</span>
+</div>
+<div class="w-20 h-20 rounded-lg bg-surface-container-low flex flex-col items-center justify-center text-on-surface-variant shrink-0 min-h-[48px] min-w-[48px]">
+<span class="material-symbols-outlined text-[22px]">add</span>
+<span class="text-[11px] font-label-sm">Photo 3</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quantity & Unit Selector -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-sm">
+<label class="font-title-md text-title-md text-on-surface">
+      3. Quantity & Unit <span class="font-body-md text-body-md text-on-surface-variant font-normal">(Quantité disponible)</span>
+</label>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Quantity Stepper / Large Input -->
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Available Count:</span>
+<div class="flex items-center gap-space-xs bg-surface-container-low rounded-xl p-1">
+<button class="w-12 h-12 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center font-headline-md text-headline-md shadow-sm active:bg-surface-container" id="qty-minus" type="button">
+            -
+          </button>
+<input class="w-16 h-12 text-center bg-transparent font-price-display text-price-display text-primary font-bold focus:outline-none" id="qty-input" type="number" value="50"/>
+<button class="w-12 h-12 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center font-headline-md text-headline-md shadow-sm active:bg-surface-container" id="qty-plus" type="button">
+            +
+          </button>
+</div>
+</div>
+<!-- Unit Horizontal Selector -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Select Measuring Unit (Mesure):</span>
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1" id="unit-selector">
+<button class="unit-pill px-space-md min-h-[48px] rounded-xl bg-primary text-on-primary font-label-md text-label-md shrink-0 shadow-sm font-semibold" type="button">
+            Bunch / Régime
+          </button>
+<button class="unit-pill px-space-md min-h-[48px] rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md shrink-0" type="button">
+            Bag / Sac (100kg)
+          </button>
+<button class="unit-pill px-space-md min-h-[48px] rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md shrink-0" type="button">
+            Crate / Casier
+          </button>
+<button class="unit-pill px-space-md min-h-[48px] rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md shrink-0" type="button">
+            Basin / Cuvette
+          </button>
+<button class="unit-pill px-space-md min-h-[48px] rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md shrink-0" type="button">
+            Kilogram (Kg)
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Price Setting & Market Intelligence -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-sm">
+<div class="flex items-baseline justify-between">
+<label class="font-title-md text-title-md text-on-surface">
+        4. Price Per Unit <span class="font-body-md text-body-md text-on-surface-variant font-normal">(Prix unitaire en FCFA)</span>
+</label>
+<span class="font-label-sm text-label-sm text-primary font-bold">Standard CFA</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Price Input Box -->
+<div class="relative flex items-center bg-surface-container-low rounded-xl px-space-md py-space-xs min-h-[56px]">
+<span class="material-symbols-outlined text-primary text-[24px] mr-2">payments</span>
+<input class="w-full bg-transparent font-price-display text-price-display text-primary font-bold focus:outline-none" id="price-input" placeholder="3 500" type="text" value="3 500"/>
+<span class="font-label-lg text-label-lg font-bold text-on-surface-variant shrink-0">FCFA / bunch</span>
+</div>
+<!-- Local Market Intelligence Card -->
+<div class="bg-secondary-fixed/35 rounded-xl p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold text-secondary">Buea & Limbe Market Intel Today</span>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant leading-snug mt-0.5">
+            Fair market benchmark: <strong class="font-bold">3,200 - 3,800 FCFA</strong> per bunch. Pricing at 3,500 FCFA is competitive for rapid wholesale orders.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Farm Location & Pickup Point -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-sm">
+<label class="font-title-md text-title-md text-on-surface">
+      5. Harvest Location & Pickup Point <span class="font-body-md text-body-md text-on-surface-variant font-normal">(Lieu d'enlèvement)</span>
+</label>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Hub Dropdown -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Regional Market Hub / Town:</label>
+<div class="relative bg-surface-container-low rounded-xl min-h-[52px] flex items-center px-space-md">
+<span class="material-symbols-outlined text-primary text-[20px] mr-2">location_city</span>
+<select class="w-full bg-transparent font-body-lg text-body-lg text-on-surface appearance-none focus:outline-none min-h-[48px]">
+<option selected="">Buea - Southwest Region</option>
+<option>Douala - Littoral Region</option>
+<option>Yaoundé - Centre Region</option>
+<option>Bafoussam - West Region</option>
+<option>Foumbot - West Region</option>
+<option>Mbouda - West Region</option>
+<option>Bamenda - Northwest Region</option>
+<option>Limbe - Southwest Region</option>
+</select>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] pointer-events-none absolute right-4">arrow_drop_down</span>
+</div>
+</div>
+<!-- Specific Quarter / Farm Gate Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Specific Village / Farm Gate Address:</label>
+<div class="bg-surface-container-low rounded-xl min-h-[52px] flex items-center px-space-md">
+<span class="material-symbols-outlined text-primary text-[20px] mr-2">pin_drop</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none" placeholder="e.g. Mile 16 Farm Gate" type="text" value="Mile 16 Farm Gate, near Bokova Junction"/>
+</div>
+</div>
+<!-- Logistics Guidance / Verification Chip -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-high/60">
+<span class="material-symbols-outlined text-primary text-[20px]">local_shipping</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-xs">
+          AgroLink verified truck drivers can pick directly at your gate or rural cooperative aggregation center.
+        </span>
+</div>
+</div>
+</section>
+<!-- Seller Trust Guarantee -->
+<section class="px-gutter-mobile py-space-xs">
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">shield</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="inline-flex items-center gap-1">
+<span class="font-label-sm text-label-sm font-bold text-primary">Verified Cameroonian Farmer Guarantee</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+          Payment is held in secure mobile money escrow until buyer receives & verifies produce.
+        </p>
+</div>
+</div>
+</section>
+<!-- Sticky-Style Action Area -->
+<section class="px-gutter-mobile pt-space-md pb-space-lg flex flex-col gap-space-sm">
+<!-- Primary CTA: 52px height -->
+<button class="w-full h-[52px] bg-primary text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md active:bg-primary-container transition-all" id="publish-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+      Publish Produce (Publier la récolte)
+    </button>
+<!-- Save Draft / Low connectivity support -->
+<div class="flex items-center justify-between px-space-xs">
+<button class="min-h-[48px] inline-flex items-center gap-1 text-on-surface-variant font-label-md text-label-md active:text-primary" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+        Save Draft for Offline (Enregistrer)
+      </button>
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        Network: Active
+      </span>
+</div>
+</section>
+<!-- Notification Toast for Delight (Hidden by default) -->
+<div class="fixed bottom-20 inset-x-4 mx-auto max-w-sm bg-inverse-surface text-inverse-on-surface p-space-md rounded-xl shadow-xl flex items-center gap-space-sm translate-y-24 opacity-0 transition-all duration-300 pointer-events-none z-50" id="toast-delight">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">celebration</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-bold text-inverse-on-surface">Listing Submitted!</span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface/80">Broadcasting to 15,000+ buyers in Douala & Yaoundé.</span>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interactions for Cameroonian farmers flow
+  (function initProduceListing() {
+    // 1. Crop Selection Logic
+    const produceSelector = document.getElementById('produce-selector');
+    if (produceSelector) {
+      const chips = produceSelector.querySelectorAll('.produce-chip');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            c.classList.remove('bg-primary-fixed/25');
+            c.classList.add('bg-surface-container-lowest');
+            const check = c.querySelector('.chip-check');
+            if (check) {
+              check.classList.remove('bg-primary', 'text-on-primary');
+              check.classList.add('bg-surface-container-high', 'text-transparent');
+            }
+            const title = c.querySelector('.font-title-md');
+            if (title) {
+              title.classList.remove('text-primary');
+              title.classList.add('text-on-surface');
+            }
+          });
+
+          chip.classList.add('bg-primary-fixed/25');
+          chip.classList.remove('bg-surface-container-lowest');
+          const activeCheck = chip.querySelector('.chip-check');
+          if (activeCheck) {
+            activeCheck.classList.remove('bg-surface-container-high', 'text-transparent');
+            activeCheck.classList.add('bg-primary', 'text-on-primary');
+          }
+          const activeTitle = chip.querySelector('.font-title-md');
+          if (activeTitle) {
+            activeTitle.classList.remove('text-on-surface');
+            activeTitle.classList.add('text-primary');
+          }
+        });
+      });
+    }
+
+    // 2. Quantity Stepper
+    const qtyInput = document.getElementById('qty-input');
+    const plusBtn = document.getElementById('qty-plus');
+    const minusBtn = document.getElementById('qty-minus');
+
+    if (qtyInput && plusBtn && minusBtn) {
+      plusBtn.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value, 10) || 0;
+        qtyInput.value = val + 5;
+      });
+      minusBtn.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value, 10) || 0;
+        if (val > 5) qtyInput.value = val - 5;
+      });
+    }
+
+    // 3. Unit Pill Selection
+    const unitSelector = document.getElementById('unit-selector');
+    if (unitSelector) {
+      const pills = unitSelector.querySelectorAll('.unit-pill');
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          pills.forEach((p) => {
+            p.classList.remove('bg-primary', 'text-on-primary', 'font-semibold', 'shadow-sm');
+            p.classList.add('bg-surface-container-low', 'text-on-surface');
+          });
+          pill.classList.remove('bg-surface-container-low', 'text-on-surface');
+          pill.classList.add('bg-primary', 'text-on-primary', 'font-semibold', 'shadow-sm');
+        });
+      });
+    }
+
+    // 4. Publish Delight feedback
+    const publishBtn = document.getElementById('publish-btn');
+    const toast = document.getElementById('toast-delight');
+    if (publishBtn && toast) {
+      publishBtn.addEventListener('click', () => {
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-24', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 3600);
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_16px_rgba(31,36,33,0.06)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-space-xs py-1 text-on-surface-variant transition-colors" data-path="marketplace" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="font-label-sm text-label-sm">Market</span></a><a class="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-space-xs py-1 text-on-surface-variant transition-colors" data-path="my-orders" href="#"><span class="material-symbols-outlined text-[24px]">local_shipping</span><span class="font-label-sm text-label-sm">My Orders</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-space-xs py-1 transition-colors text-primary font-bold" data-path="sell-produce" href="#"><span class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-[0_2px_8px_rgba(30,107,58,0.25)]"><span class="material-symbols-outlined text-[20px]">add</span></span><span class="font-label-sm text-label-sm text-primary font-semibold mt-0.5">Sell Produce</span></a><a class="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-space-xs py-1 text-on-surface-variant transition-colors relative" data-path="chats" href="#"><span class="relative"><span class="material-symbols-outlined text-[24px]">chat_bubble</span><span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-secondary-container ring-1 ring-surface-container-lowest"></span></span><span class="font-label-sm text-label-sm">Chats</span></a><a class="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] px-space-xs py-1 text-on-surface-variant transition-colors" data-path="profile" href="#"><span class="material-symbols-outlined text-[24px]">person</span><span class="font-label-sm text-label-sm">Profile</span></a></div></nav></body></html>
