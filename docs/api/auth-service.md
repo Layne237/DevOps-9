@@ -112,7 +112,8 @@ Content-Type: application/json
 - **Refresh token**: an opaque random string valid for 30 days (`REFRESH_TOKEN_TTL_DAYS`). Only its SHA-256 is stored.
   Every `/auth/refresh` **rotates** it: the old one is revoked and a new one is returned. Presenting a revoked
   token again counts as theft: **all** sessions of the user are revoked and they must log in again.
-- A suspended user can't log in or refresh. Access tokens already issued stay valid until they expire (15 min at most).
+- A suspended user can't log in or refresh, and `GET /auth/verify` (so the gateway) refuses their existing access token on the
+  very next request: it checks the user's current status and role by primary key.
 
 ### `POST /auth/login`
 
@@ -189,6 +190,12 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…
 |---|---|---|
 | 401 | `TOKEN_MISSING` | no `Authorization: Bearer …` header |
 | 401 | `TOKEN_INVALID` | bad signature, malformed, or expired |
+| 401 | `TOKEN_INVALID` | the user no longer exists |
+| 403 | `ACCOUNT_SUSPENDED` | the user was suspended after the token was issued |
+| 403 | `ACCOUNT_NOT_VERIFIED` | the account isn't verified |
+
+`X-User-Role` is the user's **current** role from the database. Every error response of auth-service also carries
+an `X-Error-Code` header with the same code as the body, which the gateway relays.
 
 ### Protecting a route inside auth-service
 
