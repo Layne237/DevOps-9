@@ -28,20 +28,21 @@ enum Language {
 }
 
 model User {
-  id           String     @id @default(uuid()) @db.Uuid
+  id            String         @id @default(uuid()) @db.Uuid
   /// E.164, Cameroon only: +237 followed by 9 digits
-  phone        String     @unique
-  fullName     String
-  role         Role
-  town         String
+  phone         String         @unique
+  fullName      String
+  role          Role
+  town          String
   /// Preferred language for SMS and UI (published in user.registered)
-  language     Language   @default(FR)
-  passwordHash String
-  verified     Boolean    @default(false)
-  status       UserStatus @default(ACTIVE)
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  otpCodes     OtpCode[]
+  language      Language       @default(FR)
+  passwordHash  String
+  verified      Boolean        @default(false)
+  status        UserStatus     @default(ACTIVE)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  otpCodes      OtpCode[]
+  refreshTokens RefreshToken[]
 
   @@map("users")
 }
@@ -59,4 +60,19 @@ model OtpCode {
 
   @@index([userId, createdAt])
   @@map("otp_codes")
+}
+
+/// Refresh tokens (FR-A02). Opaque random value; only its SHA-256 is stored.
+/// Rotated on every refresh; re-using a revoked token revokes the whole family of the user.
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@map("refresh_tokens")
 }

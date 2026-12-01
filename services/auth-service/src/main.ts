@@ -2,9 +2,12 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { configureApp } from './app.setup';
-import { PORT, SERVICE_NAME } from './config';
+import { checkProductionSecrets, PORT, SERVICE_NAME } from './config';
 
 async function bootstrap(): Promise<void> {
+  const warning = checkProductionSecrets();
+  if (warning) console.warn(JSON.stringify({ level: 'warn', service: SERVICE_NAME, msg: warning }));
+
   const app = configureApp(await NestFactory.create(AppModule));
   app.enableShutdownHooks();
   await app.listen(PORT);
