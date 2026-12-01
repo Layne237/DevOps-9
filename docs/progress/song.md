@@ -4,20 +4,23 @@ Updated by the AI agent (Claude Code or opencode) or by SONG MARTIN ARIEL EUDES 
 The next session starts by reading this file.
 
 ## Current task
-- Branch `feature/song/FR-A02-gateway-jwt` (#3): done, PR into `develop` open.
-  Gateway: protected by default (`auth_request /_auth` → auth-service `/auth/verify`), public opt-outs, `X-User-Id/Role/Phone`
-  forwarded and client copies stripped, `auth` rate-limit zone (5 r/min, burst 3) for login/register/otp, JSON 401/403/429/503.
-  auth-service: `JwtAuthGuard` checks the user's status by primary key (immediate suspension), `X-Error-Code` header on errors.
-  CI: `services/api-gateway/test/smoke.sh` (stub upstreams, 23 checks) runs in ci-gateway before Trivy.
+- Branch `feature/song/FR-A03-profile` (#4): code done and pushed, **PR not opened yet**. The branch is stacked on
+  `feature/song/FR-A02-gateway-jwt` (merged into it, because FR-A03 relies on the guard with immediate suspension). Open the PR only
+  after #20 is merged; otherwise its diff would include the #3 commits.
+  `GET /users/me`, `PATCH /users/me` (fullName, town, language), `GET /users/:id` (public profile without phone). 95 tests, 99.4 % lines.
 
 ## Next steps
-1. Get the #3 PR reviewed and merged (merge commit).
-2. Tell atanga and kegne (PR description does): services trust `X-User-Id` / `X-User-Role` from the gateway and must not
-   verify JWTs themselves; role checks stay in each service.
-3. Next branch: `feature/song/FR-A03-profile` (#4). Run `git merge develop` first. Add a `users` module in auth-service:
-   `GET /users/me`, `PATCH /users/me` (fullName, town, language), `GET /users/:id` (public profile). Protect with `JwtAuthGuard`
-   (exported by `AuthModule`); `/api/users/*` is already protected at the gateway.
-4. Then `ci/song/postgres-in-ci` (#9), then `ci/song/deploy-staging` (#10, needs the `JWT_SECRET` secret in the `staging` environment).
+1. When #20 is merged: on `feature/song/FR-A03-profile` run `git merge origin/develop`, push, then
+   `gh pr create --base develop --title "feat(auth): user profile endpoints (FR-A03)"` with "Closes #4".
+2. Then `ci/song/postgres-in-ci` (#9): postgres:16 service container in `_node-service.yml`, `prisma migrate deploy` before tests
+   (only for services that have a `prisma/` folder).
+3. Then `ci/song/deploy-staging` (#10, needs the `JWT_SECRET` secret in the `staging` environment).
+4. Frontend auth screens `feature/song/FR-A01-auth-screens` (#5) once the API is merged.
+
+### FR-A03 notes
+- `UsersModule` (src/users/) imports `AuthModule` for `JwtAuthGuard`; every route is guarded.
+- A `user.updated` event is not published (not in docs/events.md); there's a TODO in `UsersService.updateOwnProfile`.
+- Phone change is not supported (it would need a new OTP flow).
 
 ### Gateway notes (#3)
 - Unknown `/api/*` paths return a JSON 404 without a token check (`return` runs before `auth_request`; nothing is behind it).
@@ -48,7 +51,7 @@ Rule: when starting a branch that has no commits yet, first run `git merge devel
 | `feature/song/FR-A01-register` | register + OTP verification (auth-service) | #1 | done (PR #12 merged) |
 | `feature/song/FR-A02-login-jwt` | login, refresh token, JWT, roles guard (auth-service) | #2 | done (PR #19 merged) |
 | `feature/song/FR-A02-gateway-jwt` | JWT check at the NGINX gateway (auth_request) | #3 | PR open |
-| `feature/song/FR-A03-profile` | GET/PATCH /users/me (auth-service) | #4 | not started |
+| `feature/song/FR-A03-profile` | GET/PATCH /users/me (auth-service) | #4 | code done, PR after #20 |
 | `feature/song/FR-A01-auth-screens` | Onboarding, Login, Sign up, OTP screens (frontend/src/features/auth) | #5 | not started |
 | `feature/song/FR-AD01-admin-users` | list, verify, suspend users (admin-service + screen) | #6 | not started |
 | `feature/song/FR-AD02-admin-dashboard` | stats + dashboard screen | #7 | not started |
@@ -66,6 +69,7 @@ Labels `song` + `feature`/`ci`, assignee Layne237. Milestone "Sprint 1": #1, #2,
 ## Log (newest first)
 | Date | Agent | Branch | Done |
 |---|---|---|---|
+| 2026-12-01 | Claude Code | feature/song/FR-A03-profile | FR-A03: users module (GET/PATCH /users/me, GET /users/:id), 17 new tests, API docs; stacked on #20 |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-gateway-jwt | #3: gateway auth_request + X-User-* + auth rate limit, immediate suspension in /auth/verify, gateway smoke test in CI, route docs |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-login-jwt | FR-A02: refresh_tokens migration, login / refresh (rotation + reuse detection) / logout / verify, JWT + roles guards, 31 new tests, API docs |
 | 2026-11-30 | Claude Code | ci/song/* | Trivy pin fixed (#13, merged); nginx base CVE fix + gateway Trivy scan (#15); Dependabot (#16); labels atanga/kegne/dependencies; issue #17 (pillow CVEs) for atanga; develop merged into FR-A01 branch |
