@@ -49,14 +49,16 @@ describe('HttpExceptionFilter', () => {
     });
   });
 
-  it('writes the body on the HTTP response', () => {
+  it('writes the body and the X-Error-Code header on the HTTP response', () => {
     const json = jest.fn();
     const status = jest.fn().mockReturnValue({ json });
+    const setHeader = jest.fn();
     const host = {
-      switchToHttp: () => ({ getResponse: () => ({ status }) }),
+      switchToHttp: () => ({ getResponse: () => ({ status, setHeader }) }),
     } as unknown as ArgumentsHost;
     filter.catch(new NotFoundException(), host);
     expect(status).toHaveBeenCalledWith(404);
+    expect(setHeader).toHaveBeenCalledWith('X-Error-Code', 'NOT_FOUND');
     expect(json).toHaveBeenCalledWith({ error: { code: 'NOT_FOUND', message: 'Not Found' } });
   });
 });

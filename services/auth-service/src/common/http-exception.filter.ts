@@ -35,6 +35,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost): void {
     const res = host.switchToHttp().getResponse<Response>();
     const { status, body } = this.toBody(exception);
+    // Also as a header: the gateway's auth_request drops the body but can read headers.
+    res.setHeader('X-Error-Code', body.error.code);
     res.status(status).json(body);
   }
 
