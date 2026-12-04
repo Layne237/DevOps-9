@@ -6,9 +6,13 @@ USSD/SMS for basic phones. Built as microservices with a full CI/CD pipeline for
 Spec: [`docs/cahier-des-charges.md`](docs/cahier-des-charges.md) · Git workflow: [`CONTRIBUTING.md`](CONTRIBUTING.md) ·
 Screens: [`docs/design/SCREENS.md`](docs/design/SCREENS.md) · API: [`docs/api/README.md`](docs/api/README.md)
 
-**SONG** [![ci-gateway](https://github.com/Layne237/DevOps-9/actions/workflows/ci-gateway.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-gateway.yml) [![ci-auth](https://github.com/Layne237/DevOps-9/actions/workflows/ci-auth.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-auth.yml) [![ci-admin](https://github.com/Layne237/DevOps-9/actions/workflows/ci-admin.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-admin.yml) [![deploy](https://github.com/Layne237/DevOps-9/actions/workflows/deploy.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/deploy.yml)<br>
+**SONG** [![ci-gateway](https://github.com/Layne237/DevOps-9/actions/workflows/ci-gateway.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-gateway.yml) [![ci-auth](https://github.com/Layne237/DevOps-9/actions/workflows/ci-auth.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-auth.yml) [![ci-admin](https://github.com/Layne237/DevOps-9/actions/workflows/ci-admin.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-admin.yml) [![deploy](https://github.com/Layne237/DevOps-9/actions/workflows/deploy.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/deploy.yml) [![deploy-frontend](https://github.com/Layne237/DevOps-9/actions/workflows/deploy-frontend.yml/badge.svg)](https://github.com/Layne237/DevOps-9/actions/workflows/deploy-frontend.yml)<br>
 **ATANGA** [![ci-product](https://github.com/Layne237/DevOps-9/actions/workflows/ci-product.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-product.yml) [![ci-ocr](https://github.com/Layne237/DevOps-9/actions/workflows/ci-ocr.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-ocr.yml) [![ci-ussd](https://github.com/Layne237/DevOps-9/actions/workflows/ci-ussd.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-ussd.yml)<br>
 **KEGNE** [![ci-order](https://github.com/Layne237/DevOps-9/actions/workflows/ci-order.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-order.yml) [![ci-frontend](https://github.com/Layne237/DevOps-9/actions/workflows/ci-frontend.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-frontend.yml) · **HERMINE** [![ci-notification](https://github.com/Layne237/DevOps-9/actions/workflows/ci-notification.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-notification.yml) [![ci-feedback](https://github.com/Layne237/DevOps-9/actions/workflows/ci-feedback.yml/badge.svg?branch=develop)](https://github.com/Layne237/DevOps-9/actions/workflows/ci-feedback.yml)
+
+**Web app (Vercel, frontend only)**: staging (develop) `https://agrolink-devops9-staging.vercel.app` ·
+production (main) `https://<project>.vercel.app` · a preview URL per PR, posted as a comment. Live once the Vercel
+secrets are set ([`docs/runbooks/vercel.md`](docs/runbooks/vercel.md)); the backend runs on the VM (#10).
 
 ## Team and ownership
 Each member owns complete services end to end: screens, API, database, Dockerfile, CI workflow.
@@ -84,7 +88,8 @@ feature/<member>/<ID>  ──PR──▶  develop  ──release PR──▶  ma
    (lint, test, coverage,    deploy → staging-N          deploy → approval → production-N
     build, docker, Trivy)    (automatic)                 (rollback = redeploy an older tag)
 ```
-Details: [`CONTRIBUTING.md`](CONTRIBUTING.md) (git workflow) · [`docs/runbooks/deploy.md`](docs/runbooks/deploy.md) (servers and secrets).
+Details: [`CONTRIBUTING.md`](CONTRIBUTING.md) (git workflow) · [`docs/runbooks/deploy.md`](docs/runbooks/deploy.md) (servers and secrets) ·
+[`docs/runbooks/vercel.md`](docs/runbooks/vercel.md) (frontend on Vercel: preview per PR, staging on develop, production on main).
 
 ## Working with AI agents (Claude Code / opencode)
 Rules: [`AGENTS.md`](AGENTS.md). Both tools read the same rules and the same progress file

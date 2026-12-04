@@ -4,6 +4,8 @@ dist/
 build/
 coverage/
 *.tsbuildinfo
+# Vercel CLI link (vercel link / vercel pull): project IDs and pulled env files
+frontend/.vercel
 # python
 __pycache__/
 .venv/
