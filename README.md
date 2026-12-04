@@ -16,7 +16,8 @@ Each member owns complete services end to end: screens, API, database, Dockerfil
 |---|---|---|---|
 | **SONG MARTIN ARIEL EUDES** (leader) | api-gateway, auth-service, admin-service · infra, deploy, monitoring | Onboarding, Login, Sign up, OTP, Admin dashboard, Admin users, Moderation | ci-gateway, ci-auth, ci-admin, deploy, contributions |
 | **ATANGA KING DAVID** | product-service, ocr-service, ussd-service | Marketplace, Search, Product detail, Add product, My listings, Scan notebook, Review OCR drafts, USSD demo | ci-product, ci-ocr, ci-ussd |
-| **KEGNE MELVINE** | order-service, notification-service, feedback-service · frontend shell | Place order, Order confirmation, My orders, Ratings, Notifications, Help, Seller dashboard | ci-order, ci-notification, ci-feedback, ci-frontend |
+| **KEGNE MELVINE** | order-service · frontend shell (components, design tokens, PWA) | Place order, Order confirmation, My orders (Active + History tabs), Seller dashboard | ci-order, ci-frontend |
+| **HERMINE** | notification-service, feedback-service | Notifications, Help & support, Rating sheet | ci-notification, ci-feedback |
 
 Full mapping: [`docs/design/SCREENS.md`](docs/design/SCREENS.md).
 
@@ -30,8 +31,8 @@ services/
   ocr-service/          FastAPI, 8000 — notebook photo → draft listings   (ATANGA)
   ussd-service/         NestJS, 3005 — USSD menus, inbound SMS            (ATANGA)
   order-service/        NestJS, 3003 — orders and status                  (KEGNE)
-  notification-service/ NestJS, 3004 — SMS and in-app notifications       (KEGNE)
-  feedback-service/     NestJS, 3006 — ratings, reviews, reports          (KEGNE)
+  notification-service/ NestJS, 3004 — SMS and in-app notifications       (HERMINE)
+  feedback-service/     NestJS, 3006 — ratings, reviews, reports          (HERMINE)
 frontend/               React + Vite + Tailwind PWA (all screens)
 infra/                  docker-compose (stack + Postgres, RabbitMQ, Redis, MinIO, Prometheus, Grafana, Loki)
 .github/workflows/      one CI pipeline per service, PR checks, deploy, weekly contribution report

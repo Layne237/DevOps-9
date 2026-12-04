@@ -10,7 +10,7 @@ for a DevOps course (group DevOps 9). The grade depends on the CI/CD process and
 own commits**. Spec: `docs/cahier-des-charges.md`. Screens: `docs/design/SCREENS.md`.
 
 ## Who you are working for
-Find the member from the current branch: `feature/<member>/...` → `song`, `atanga` or `kegne`.
+Find the member from the current branch: `feature/<member>/...` → `song`, `atanga`, `kegne` or `hermine`.
 On `develop`/`main` or if unclear, ask before writing code. Only touch folders that member owns
 (see `.github/CODEOWNERS`); cross-service changes need the other owner's review, so stop and say so.
 
@@ -18,7 +18,8 @@ On `develop`/`main` or if unclear, ask before writing code. Only touch folders t
 |---|---|---|
 | song (leader) | api-gateway, auth-service, admin-service, infra/, .github/ | features/auth, features/admin |
 | atanga | product-service, ocr-service, ussd-service | features/catalog, features/ocr, features/ussd |
-| kegne | order-service, notification-service, feedback-service | components/, features/orders, features/seller, features/notifications, features/support |
+| kegne | order-service | components/, index.css, public/ (app shell, PWA), features/orders, features/seller |
+| hermine | notification-service, feedback-service | features/notifications, features/support, features/feedback (rating sheet, embedded by kegne's My orders) |
 
 ## START of every session (mandatory)
 1. Run `git status` and `git log --oneline -10` on the current branch.

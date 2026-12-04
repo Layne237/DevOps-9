@@ -8,3 +8,4 @@ Progress files (read the one matching the current branch's member before doing a
 @docs/progress/song.md
 @docs/progress/atanga.md
 @docs/progress/kegne.md
+@docs/progress/hermine.md
