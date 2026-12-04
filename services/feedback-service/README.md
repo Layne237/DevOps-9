@@ -2,15 +2,15 @@
 
 | | |
 |---|---|
-| Owner | **KEGNE MELVINE** (`kegne`) |
+| Owner | **HERMINE** (`hermine`) |
 | Port | 3006 |
 | Database | feedback_db |
 | Requirements | FR-B05, FR-AD03 (reviews) |
-| Stitch screens | My orders and ratings, reviews block on Product detail |
+| Stitch screens | Rating sheet (`frontend/src/features/feedback`, opened from KEGNE's My orders History tab), reviews block on Product detail |
 | Events | Consumes order.status_changed (opens rating after delivery); publishes review.created, content.reported |
 
 ## Endpoints to build
-- `POST /reviews`
+- `POST /feedback/ratings` — buyer rates a delivered order (gateway: `POST /api/feedback/ratings`, protected); publishes `review.created`
 - `GET /reviews?sellerId=`
 - `GET /sellers/:id/rating`
 - `POST /reports`

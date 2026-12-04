@@ -21,4 +21,14 @@ Exchange: `agrolink.events` (type `topic`). Routing key = event name. Each consu
 | `review.created` | feedback-service | admin | `reviewId, sellerId, stars` |
 | `content.reported` | feedback-service, product-service | admin (moderation queue) | `targetType, targetId, reason, reporterId` |
 
-Rule: changing a payload = update this table in the same pull request and tag the consumer's owner as reviewer.
+## Agreed cross-owner flows
+These two flows connect services owned by different members (KEGNE produces, HERMINE consumes).
+
+1. **New order → SMS to the seller.** order-service publishes `order.created` when a buyer places an order;
+   notification-service consumes it (queue `notification-service.order.created`) and sends the SMS to the seller
+   identified by `sellerId`.
+2. **Delivered order → rating.** order-service publishes `order.status_changed`; when `to = "delivered"`,
+   feedback-service consumes it (queue `feedback-service.order.status_changed`) and opens the rating for that order.
+   The buyer then submits it with `POST /api/feedback/ratings` from the rating sheet.
+
+Rule: changing a payload = update this file in the same PR and request a review from the other owner.
