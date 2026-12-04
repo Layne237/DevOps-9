@@ -1,4 +1,4 @@
-# CI for services/feedback-service — owner: KEGNE
+# CI for services/feedback-service — owner: HERMINE
 name: ci-feedback
 
 on:

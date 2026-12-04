@@ -1,4 +1,4 @@
-# CI for services/notification-service — owner: KEGNE
+# CI for services/notification-service — owner: HERMINE
 name: ci-notification
 
 on:
