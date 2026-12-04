@@ -207,5 +207,60 @@ handler(@Req() req: AuthenticatedRequest) { /* req.user = { userId, role, phone 
 ```
 A missing or invalid token returns 401. A role that isn't allowed returns 403 `FORBIDDEN_ROLE`.
 
+## Profiles (FR-A03)
+
+Every route needs `Authorization: Bearer <accessToken>` from an active, verified user. Through the gateway, `/api/users/*` is protected too.
+Errors: `401 TOKEN_MISSING|TOKEN_INVALID`, `403 ACCOUNT_SUSPENDED|ACCOUNT_NOT_VERIFIED` (see `GET /auth/verify`).
+
+### `GET /users/me`
+
+`200 OK`
+```json
+{ "id": "9b9ca707-…", "phone": "+237670000001", "fullName": "Awa Ngono", "role": "SELLER",
+  "town": "Bafoussam", "language": "FR", "verified": true, "status": "ACTIVE",
+  "createdAt": "2026-11-30T10:00:00.000Z", "updatedAt": "2026-12-01T08:12:00.000Z" }
+```
+
+### `PATCH /users/me`
+
+| Field | Rules |
+|---|---|
+| `fullName` | optional, 2–100 characters |
+| `town` | optional, 2–80 characters |
+| `language` | optional, `EN` or `FR` (case-insensitive) |
+
+`phone`, `role`, `verified` and `status` **can't** be changed here (400 `VALIDATION_ERROR`, "… should not exist").
+Changing the phone needs a new OTP flow (not built yet). Role and status are admin actions (FR-AD01).
+
+```http
+PATCH /users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…
+Content-Type: application/json
+
+{ "town": "Dschang", "language": "EN" }
+```
+
+`200 OK`: the updated profile, in the same shape as `GET /users/me`.
+
+| Status | `error.code` | When |
+|---|---|---|
+| 400 | `VALIDATION_ERROR` | invalid value, or a field that can't be changed |
+| 400 | `NOTHING_TO_UPDATE` | empty body |
+
+### `GET /users/:id`
+
+The public profile of any user, for any signed-in user (e.g. a buyer looking at a seller). **It doesn't include the phone number.**
+
+`200 OK`
+```json
+{ "id": "9b9ca707-…", "fullName": "Awa Ngono", "role": "SELLER", "town": "Bafoussam",
+  "memberSince": "2026-11-30T10:00:00.000Z" }
+```
+
+| Status | `error.code` | When |
+|---|---|---|
+| 400 | `VALIDATION_ERROR` | `id` isn't a UUID |
+| 404 | `USER_NOT_FOUND` | no such user |
+
 ## Still to build
-`GET/PATCH /users/me` (FR-A03), `GET /users/:id`.
+Phone number change (with OTP); admin actions on users are FR-AD01 (admin-service).
