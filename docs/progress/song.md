@@ -66,6 +66,7 @@ Labels `song` + `feature`/`ci`, assignee Layne237. Milestone "Sprint 1": #1, #2,
 ## Log (newest first)
 | Date | Agent | Branch | Done |
 |---|---|---|---|
+| 2026-12-04 | Claude Code | feature/song/FR-A03-profile | Trivy red on a new CRITICAL (CVE-2026-137199, cross-spawn in the base image's bundled npm): npm/npx/corepack removed from the auth runtime image, CMD runs prisma + node directly. Other Node services (admin, product, order, ussd, notification, feedback) need the same Dockerfile change |
 | 2026-12-01 | Claude Code | feature/song/FR-A03-profile | FR-A03: users module (GET/PATCH /users/me, GET /users/:id), 17 new tests, API docs; stacked on #20 |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-gateway-jwt | #3: gateway auth_request + X-User-* + auth rate limit, immediate suspension in /auth/verify, gateway smoke test in CI, route docs |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-login-jwt | FR-A02: refresh_tokens migration, login / refresh (rotation + reuse detection) / logout / verify, JWT + roles guards, 31 new tests, API docs |
