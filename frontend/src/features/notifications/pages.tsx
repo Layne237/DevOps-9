@@ -1,12 +1,12 @@
 import { ScreenPlaceholder } from '../../components/ScreenPlaceholder';
 
-// Owner: KEGNE
+// Owner: HERMINE
 
 export function NotificationsPage() {
   return (
     <ScreenPlaceholder
       title="Notifications"
-      owner="KEGNE"
+      owner="HERMINE"
       stitch="notifications_agrolink"
       requirements="FR-U02"
     />
