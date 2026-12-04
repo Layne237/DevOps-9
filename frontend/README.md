@@ -20,3 +20,7 @@ npm test
 npm run lint
 npm run build
 ```
+
+API calls go through `apiUrl()` from `src/app/config.ts`; the base is `VITE_API_BASE_URL` (default `/api`).
+Deployed to Vercel by `.github/workflows/deploy-frontend.yml` (preview per PR, staging on develop, production on main):
+see `docs/runbooks/vercel.md`.

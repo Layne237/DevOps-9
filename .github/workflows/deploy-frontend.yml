@@ -1,0 +1,163 @@
+# Frontend on Vercel (docs/runbooks/vercel.md). Owner: SONG.
+#   pull request touching frontend/** -> preview deployment, URL posted (and kept up to date) as a PR comment
+#   push to develop                   -> preview deployment, aliased to the stable staging URL
+#   push to main                      -> production deployment (GitHub Environment "production" = manual approval)
+#
+# Trigger: workflow_run on ci-frontend, only when it succeeded. Why not `needs` on the reusable job here?
+# Calling _node-service.yml again would run lint/test/build/Trivy a second time and push the frontend image
+# to GHCR twice on develop/main. workflow_run reuses the result of the real ci-frontend run (same pattern as
+# deploy.yml). Trade-offs: GitHub only runs workflow_run workflows from the default branch (develop), so this
+# file takes effect once merged; and it checks out the exact commit ci-frontend tested (head_sha).
+#
+# Vercel only hosts the frontend. The backend runs on the VM from task #10.
+name: deploy-frontend
+
+on:
+  workflow_run:
+    workflows: [ci-frontend]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: deploy-frontend-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: ${{ github.event.workflow_run.head_branch != 'main' }}
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  # Stable staging URL for develop. Override with the repository variable VERCEL_STAGING_ALIAS.
+  STAGING_ALIAS: ${{ vars.VERCEL_STAGING_ALIAS || 'agrolink-devops9-staging.vercel.app' }}
+
+jobs:
+  # ---------- preview: pull requests and develop ----------
+  preview:
+    # Only runs after a green ci-frontend, for branches of this repository (never fork code with our token).
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.event == 'pull_request' ||
+       (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'develop'))
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - name: Check Vercel secrets
+        id: secrets
+        working-directory: .
+        env:
+          TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::notice::VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID are not set — Vercel deploy skipped. See docs/runbooks/vercel.md"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          node-version: 22
+      - name: Install the Vercel CLI
+        if: steps.secrets.outputs.ready == 'true'
+        run: npm i -g vercel
+      - name: Pull preview settings and env
+        if: steps.secrets.outputs.ready == 'true'
+        run: vercel pull --yes --environment=preview --token="${{ secrets.VERCEL_TOKEN }}"
+      - name: Build
+        if: steps.secrets.outputs.ready == 'true'
+        run: vercel build --token="${{ secrets.VERCEL_TOKEN }}"
+      - name: Deploy (preview)
+        id: deploy
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          url=$(vercel deploy --prebuilt --token="${{ secrets.VERCEL_TOKEN }}")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Alias develop to the staging URL
+        if: steps.secrets.outputs.ready == 'true' && github.event.workflow_run.event == 'push'
+        run: |
+          if vercel alias set "${{ steps.deploy.outputs.url }}" "$STAGING_ALIAS" --token="${{ secrets.VERCEL_TOKEN }}"; then
+            echo "Staging: https://$STAGING_ALIAS" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Could not alias to $STAGING_ALIAS (name taken?). Set the VERCEL_STAGING_ALIAS repository variable."
+          fi
+      - name: Comment the preview URL on the PR
+        if: steps.secrets.outputs.ready == 'true' && github.event.workflow_run.event == 'pull_request'
+        uses: actions/github-script@v7
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            // workflow_run lists the PR; fall back to the commit's PRs if the list is empty.
+            let prs = context.payload.workflow_run.pull_requests.map((p) => p.number);
+            if (prs.length === 0) {
+              const { data } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+                owner, repo, commit_sha: process.env.HEAD_SHA,
+              });
+              prs = data.filter((p) => p.state === 'open').map((p) => p.number);
+            }
+            const marker = '<!-- deploy-frontend-preview -->';
+            const body = `${marker}\n**Frontend preview (Vercel):** ${process.env.PREVIEW_URL}\n\n` +
+              `Commit \`${process.env.HEAD_SHA.slice(0, 7)}\` · updated on every push.`;
+            for (const issue_number of prs) {
+              const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+              const mine = comments.find((c) => c.user.type === 'Bot' && c.body.includes(marker));
+              if (mine) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+              } else {
+                await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              }
+            }
+
+  # ---------- production: main ----------
+  production:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    environment: production   # required reviewers = manual approval
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - name: Check Vercel secrets
+        id: secrets
+        working-directory: .
+        env:
+          TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::notice::VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID are not set — Vercel deploy skipped. See docs/runbooks/vercel.md"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          node-version: 22
+      - name: Install the Vercel CLI
+        if: steps.secrets.outputs.ready == 'true'
+        run: npm i -g vercel
+      - name: Pull production settings and env
+        if: steps.secrets.outputs.ready == 'true'
+        run: vercel pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
+      - name: Build (production)
+        if: steps.secrets.outputs.ready == 'true'
+        run: vercel build --prod --token="${{ secrets.VERCEL_TOKEN }}"
+      - name: Deploy (production)
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}")
+          echo "Production: $url" >> "$GITHUB_STEP_SUMMARY"
