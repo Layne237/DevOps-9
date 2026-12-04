@@ -62,6 +62,8 @@ check "POST products without token -> 401"     401 '"code":"TOKEN_MISSING"'     
 check "POST products with token"               200 '"method":"POST"'                "${TOKEN[@]}" -X POST "$BASE/api/products"
 check "SMS callback is public"                 200 '"path":"/sms/inbound"'          -X POST "$BASE/api/sms/inbound"
 check "auth refresh is public"                 200 '"path":"/auth/refresh"'         -X POST "$BASE/api/auth/refresh"
+check "feedback is protected"                 401 '"code":"TOKEN_MISSING"'         -X POST "$BASE/api/feedback/ratings"
+check "feedback reaches feedback-service"      200 '"port":"3006"'                  "${TOKEN[@]}" -X POST "$BASE/api/feedback/ratings"
 check "admin is protected"                     401 '"code":"TOKEN_MISSING"'         "$BASE/api/admin/stats"
 check "unknown /api route -> JSON 404"         404 '"code":"NOT_FOUND"'             "$BASE/api/nothing"
 check "web app is public"                      200 '"port":"80"'                    "$BASE/"

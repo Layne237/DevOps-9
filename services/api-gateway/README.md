@@ -32,7 +32,7 @@ deliberately makes it public.
 | `/api/users/*` | **protected** | auth-service |
 | `/api/orders/*` | **protected** | order-service |
 | `/api/notifications/*`, `/api/support/*` | **protected** | notification-service |
-| `/api/reviews/*`, `/api/sellers/*` | **protected** | feedback-service |
+| `/api/feedback/*`, `/api/reviews/*`, `/api/sellers/*` | **protected** | feedback-service |
 | `/api/admin/*` | **protected** (role checks stay in admin-service) | admin-service |
 | `/api/ocr/*` | **protected** | ocr-service |
 | any other `/api/*` | JSON 404 | — |
