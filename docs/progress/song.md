@@ -62,10 +62,12 @@ Labels `song` + `feature`/`ci`, assignee Layne237. Milestone "Sprint 1": #1, #2,
 ## Blockers
 - `ci-ocr` Docker job is red until #17 (pillow, atanga) is fixed.
 - kegne's GitHub account (`kengnemelvine86-prog`) is not a collaborator yet (or the invite is pending).
+- `chore/song/add-hermine-member`: open the PR, create the `hermine` label, check Hermine (`herminejoy13`) accepted the invite.
 
 ## Log (newest first)
 | Date | Agent | Branch | Done |
 |---|---|---|---|
+| 2026-12-04 | Claude Code | chore/song/add-hermine-member | Hermine added, Kegne's part split (CI regex, contributions, new-branch, CODEOWNERS, templates, RatingSheet placeholder, AGENTS/README/SCREENS/CONTRIBUTING, progress files, events flows, `/api/feedback/` gateway route); PR, `hermine` label and Kegne review request still to do by hand (no gh on this machine) |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-gateway-jwt | #3: gateway auth_request + X-User-* + auth rate limit, immediate suspension in /auth/verify, gateway smoke test in CI, route docs |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-login-jwt | FR-A02: refresh_tokens migration, login / refresh (rotation + reuse detection) / logout / verify, JWT + roles guards, 31 new tests, API docs |
 | 2026-11-30 | Claude Code | ci/song/* | Trivy pin fixed (#13, merged); nginx base CVE fix + gateway Trivy scan (#15); Dependabot (#16); labels atanga/kegne/dependencies; issue #17 (pillow CVEs) for atanga; develop merged into FR-A01 branch |
