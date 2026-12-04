@@ -18,10 +18,12 @@
 /frontend/src/features/ussd/        @Daviddking42
 
 /services/order-service/            @kengnemelvine86-prog
-/services/notification-service/     @kengnemelvine86-prog
-/services/feedback-service/         @kengnemelvine86-prog
 /frontend/src/components/           @kengnemelvine86-prog
 /frontend/src/features/orders/      @kengnemelvine86-prog
 /frontend/src/features/seller/      @kengnemelvine86-prog
-/frontend/src/features/notifications/ @kengnemelvine86-prog
-/frontend/src/features/support/     @kengnemelvine86-prog
+
+/services/notification-service/     @herminejoy123
+/services/feedback-service/         @herminejoy123
+/frontend/src/features/notifications/ @herminejoy123
+/frontend/src/features/support/     @herminejoy123
+/frontend/src/features/feedback/    @herminejoy123

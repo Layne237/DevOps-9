@@ -1,6 +1,6 @@
 type Props = {
   title: string;
-  owner: 'SONG' | 'ATANGA' | 'KEGNE';
+  owner: 'SONG' | 'ATANGA' | 'KEGNE' | 'HERMINE';
   stitch: string;
   requirements: string;
 };

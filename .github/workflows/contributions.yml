@@ -28,7 +28,7 @@ jobs:
             echo '```'
             echo "## Branches per member"
             echo '```'
-            for m in song atanga kegne; do echo "$m: $(git branch -r | grep -c "/$m/" || true) branch(es)"; done
+            for m in song atanga kegne hermine; do echo "$m: $(git branch -r | grep -c "/$m/" || true) branch(es)"; done
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Merged pull requests per author

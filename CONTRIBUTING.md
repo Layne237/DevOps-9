@@ -21,7 +21,7 @@ git config user.email "you@example.com"            # MUST be an email verified o
 | `ci/<member>/...`, `docs/<member>/...`, `test/<member>/...`, `chore/<member>/...` | Pipeline, docs, tests, tooling | its owner |
 | `hotfix/<short-name>` | Urgent production fix, from `main` | leader |
 
-`<member>` is `song`, `atanga` or `kegne`. The `pr-checks` workflow rejects other names.
+`<member>` is `song`, `atanga`, `kegne` or `hermine`. The `pr-checks` workflow rejects other names.
 Examples: `feature/atanga/FR-S01-create-product`, `feature/kegne/FR-B04-place-order`, `ci/song/deploy-staging`.
 
 ## 2. Daily loop

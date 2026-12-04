@@ -25,8 +25,8 @@ jobs:
           if [ "$BASE" = "main" ] &&{ [ "$HEAD" = "develop" ] || [[ "$HEAD" == hotfix/* ]] || [[ "$HEAD" == release/* ]]; }; then
             echo "Release/hotfix PR into main: OK"; exit 0
           fi
-          if [[ ! "$HEAD" =~ ^(feature|fix|hotfix|chore|docs|ci|test|refactor)/(song|atanga|kegne)/[A-Za-z0-9._-]+$ ]]; then
-            echo "::error::Branch '$HEAD' must look like feature/<song|atanga|kegne>/FR-S01-short-name"
+          if [[ ! "$HEAD" =~ ^(feature|fix|hotfix|chore|docs|ci|test|refactor)/(song|atanga|kegne|hermine)/[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::Branch '$HEAD' must look like feature/<song|atanga|kegne|hermine>/FR-S01-short-name"
             exit 1
           fi
           if [ "$BASE" = "main" ]; then

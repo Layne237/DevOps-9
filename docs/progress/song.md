@@ -4,15 +4,18 @@ Updated by the AI agent (Claude Code or opencode) or by SONG MARTIN ARIEL EUDES 
 The next session starts by reading this file.
 
 ## Current task
-- Branch `feature/song/FR-A03-profile` (#4): done, `develop` (with #20) merged in, PR into `develop` open (Closes #4).
+- Branch `feature/song/FR-A03-profile` (#4): in progress on PR #22 (Closes #4); code done, `develop` merged in again
+  (now with #20, #21 HERMINE onboarding and #23 ci-auth npm CVE fix), waiting for checks and review.
   `GET /users/me`, `PATCH /users/me` (fullName, town, language), `GET /users/:id` (public profile without phone). 95 tests, 99.4 % lines.
 
 ## Next steps
-1. Get the FR-A03 PR reviewed and merged.
-2. Then `ci/song/postgres-in-ci` (#9): postgres:16 service container in `_node-service.yml`, `prisma migrate deploy` before tests
+1. Get PR #22 (FR-A03) reviewed and merged.
+2. Apply the CVE-2026-137199 Dockerfile fix (remove npm/npx/corepack from the runtime stage, start with `node`) to
+   `services/admin-service` on a `fix/song/...` branch; tell atanga, kegne and hermine to do the same in their services.
+3. Then `ci/song/postgres-in-ci` (#9): postgres:16 service container in `_node-service.yml`, `prisma migrate deploy` before tests
    (only for services that have a `prisma/` folder).
-3. Then `ci/song/deploy-staging` (#10, needs the `JWT_SECRET` secret in the `staging` environment).
-4. Frontend auth screens `feature/song/FR-A01-auth-screens` (#5) once the API is merged.
+4. Then `ci/song/deploy-staging` (#10, needs the `JWT_SECRET` secret in the `staging` environment).
+5. Frontend auth screens `feature/song/FR-A01-auth-screens` (#5) once the API is merged.
 
 ### FR-A03 notes
 - `UsersModule` (src/users/) imports `AuthModule` for `JwtAuthGuard`; every route is guarded.
@@ -38,6 +41,7 @@ The next session starts by reading this file.
 - Added `language` (EN|FR, default FR) to `User`, not in the original spec: `user.registered` already promised it.
 - e2e tests use the in-memory `test/support/fake-prisma.ts`, so CI needs no database. Extend it when new queries are added.
 - The container now runs `prisma migrate deploy` on start (`npm run start:prod`); `prisma` is a runtime dependency.
+  Since #23 the image has no npm: `CMD` runs `node_modules/.bin/prisma migrate deploy && exec node dist/main.js` directly.
 - No Node on this machine: the checks were run with `docker run node:22-alpine` mounting the service folder.
 
 ### Branch plan
@@ -48,7 +52,7 @@ Rule: when starting a branch that has no commits yet, first run `git merge devel
 | `feature/song/FR-A01-register` | register + OTP verification (auth-service) | #1 | done (PR #12 merged) |
 | `feature/song/FR-A02-login-jwt` | login, refresh token, JWT, roles guard (auth-service) | #2 | done (PR #19 merged) |
 | `feature/song/FR-A02-gateway-jwt` | JWT check at the NGINX gateway (auth_request) | #3 | done (PR #20 merged) |
-| `feature/song/FR-A03-profile` | GET/PATCH /users/me (auth-service) | #4 | PR open |
+| `feature/song/FR-A03-profile` | GET/PATCH /users/me (auth-service) | #4 | in progress (PR #22 open) |
 | `feature/song/FR-A01-auth-screens` | Onboarding, Login, Sign up, OTP screens (frontend/src/features/auth) | #5 | not started |
 | `feature/song/FR-AD01-admin-users` | list, verify, suspend users (admin-service + screen) | #6 | not started |
 | `feature/song/FR-AD02-admin-dashboard` | stats + dashboard screen | #7 | not started |
@@ -56,17 +60,23 @@ Rule: when starting a branch that has no commits yet, first run `git merge devel
 | `ci/song/postgres-in-ci` | PostgreSQL service container in the reusable CI workflow | #9 | not started |
 | `ci/song/deploy-staging` | EC2 staging server + deploy secrets | #10 | not started |
 | `ci/song/monitoring-alerts` | Grafana dashboards + alert rules | #11 | not started |
+| `chore/song/add-hermine-member` | HERMINE added as 4th member, kegne's part split, README update | — | done (PR #21 merged) |
+| `fix/song/ci-auth-npm-cve` | ci-auth Trivy fix: npm removed from the auth runtime image (CVE-2026-137199) | — | done (PR #23 merged) |
 
 Labels `song` + `feature`/`ci`, assignee Layne237. Milestone "Sprint 1": #1, #2, #3, #5, #9.
 
 ## Blockers
-- `ci-ocr` Docker job is red until #17 (pillow, atanga) is fixed.
-- kegne's GitHub account (`kengnemelvine86-prog`) is not a collaborator yet (or the invite is pending).
+- CVE-2026-137199 (cross-spawn in the node:22-alpine npm) fails the Trivy step of every Node service: auth fixed (PR #23 merged into develop; same lines in #22); admin (song) still to do; product/ussd (atanga), order (kegne), notification/feedback (hermine) must apply the same Dockerfile change.
+- `ci-ocr` Docker job is red until #17 (pillow, atanga) is fixed; #17 is still open.
 
 ## Log (newest first)
 | Date | Agent | Branch | Done |
 |---|---|---|---|
 | 2026-12-04 | Claude Code | feature/song/FR-A03-profile | Trivy red on a new CRITICAL (CVE-2026-137199, cross-spawn in the base image's bundled npm): npm/npx/corepack removed from the auth runtime image, CMD runs prisma + node directly. Other Node services (admin, product, order, ussd, notification, feedback) need the same Dockerfile change |
+| 2026-12-04 | Claude Code | fix/song/ci-auth-npm-cve, chore/song/add-hermine-member | ci-auth red on develop since #20: Trivy CRITICAL CVE-2026-137199 (cross-spawn in node:22-alpine's bundled npm) → PR #23 removes npm from the runtime image. README: badges per member on develop, team table with GitHub handles (from CODEOWNERS), Project status, Authentication contract, frontend features map, spec/CONTRIBUTING links; all relative links checked. Same CVE will hit admin, product, ussd, order, notification, feedback Dockerfiles |
+| 2026-12-04 | Claude Code | chore/song/add-hermine-member | Hermine's GitHub username fixed to `herminejoy123` in CODEOWNERS (was the non-existent `herminejoy13`); she is a collaborator (write) |
+| 2026-12-04 | Claude Code | chore/song/add-hermine-member | `/api/feedback/*` added to the route tables and the gateway smoke test; `hermine` label created; Kegne is now a collaborator; PR opened |
+| 2026-12-04 | Claude Code | chore/song/add-hermine-member | Hermine added, Kegne's part split (CI regex, contributions, new-branch, CODEOWNERS, templates, RatingSheet placeholder, AGENTS/README/SCREENS/CONTRIBUTING, progress files, events flows, `/api/feedback/` gateway route); PR, `hermine` label and Kegne review request still to do by hand (no gh on this machine) |
 | 2026-12-01 | Claude Code | feature/song/FR-A03-profile | FR-A03: users module (GET/PATCH /users/me, GET /users/:id), 17 new tests, API docs; stacked on #20 |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-gateway-jwt | #3: gateway auth_request + X-User-* + auth rate limit, immediate suspension in /auth/verify, gateway smoke test in CI, route docs |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-login-jwt | FR-A02: refresh_tokens migration, login / refresh (rotation + reuse detection) / logout / verify, JWT + roles guards, 31 new tests, API docs |
