@@ -4,7 +4,7 @@
 Closes #<issue>  ·  Requirement: FR-___
 
 ## Member
-- [ ] SONG  - [ ] ATANGA  - [ ] KEGNE
+- [ ] SONG  - [ ] ATANGA  - [ ] KEGNE  - [ ] HERMINE
 
 ## Checklist
 - [ ] Branch is `feature/<member>/<ID>-short-name`, based on `develop`
