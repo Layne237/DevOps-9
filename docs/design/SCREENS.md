@@ -28,9 +28,10 @@ Rule: **whoever owns the backend service also builds its screens**, so each memb
 | 18 | `place_order_agrolink` | Place order | `/orders/new/:productId` | `features/orders` | order-service | FR-B04 | KEGNE |
 | 19 | `order_confirmation_agrolink` | Order sent | `/orders/:id/confirmation` | `features/orders` | order-service, notification-service | FR-B04, FR-U02 | KEGNE |
 | 20 | `my_orders_deliveries` | My orders / deliveries | `/orders` (Active tab) | `features/orders` | order-service | FR-B04, FR-S06 | KEGNE |
-| 21 | `my_orders_ratings_agrolink` | My orders + rating sheet | `/orders` (History tab) | `features/orders` | order-service, feedback-service | FR-B05 | KEGNE |
-| 22 | `notifications_agrolink` | Notifications | `/notifications` | `features/notifications` | notification-service | FR-U02 | KEGNE |
-| 23 | `help_support_agrolink` | Help and support | `/help` | `features/support` | notification-service | FR-B06 | KEGNE |
+| 21 | `my_orders_ratings_agrolink` | My orders (History tab, embeds the rating sheet) | `/orders` (History tab) | `features/orders` | order-service | FR-B04, FR-B05 | KEGNE |
+| 21b | `my_orders_ratings_agrolink` | Rating sheet (component `RatingSheet`) | opened from `/orders` History tab | `features/feedback` | feedback-service | FR-B05 | HERMINE |
+| 22 | `notifications_agrolink` | Notifications | `/notifications` | `features/notifications` | notification-service | FR-U02 | HERMINE |
+| 23 | `help_support_agrolink` | Help and support | `/help` | `features/support` | notification-service | FR-B06 | HERMINE |
 | 24 | — **not generated yet** | Seller dashboard | `/sell/dashboard` | `features/seller` | order-service (stats), product-service | FR-S05, FR-S06 | KEGNE |
 | — | (shell) | Header, EN/FR toggle, bottom navigation, PWA | all mobile routes | `components/`, `index.css`, `public/` | — | NFR-05 | KEGNE |
 

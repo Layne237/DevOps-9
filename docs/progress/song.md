@@ -60,12 +60,16 @@ Rule: when starting a branch that has no commits yet, first run `git merge devel
 Labels `song` + `feature`/`ci`, assignee Layne237. Milestone "Sprint 1": #1, #2, #3, #5, #9.
 
 ## Blockers
+- CVE-2026-137199 (cross-spawn in the node:22-alpine npm) fails the Trivy step of every Node service: auth fixed in #23/#22; admin (song) still to do; product/ussd (atanga), order (kegne), notification/feedback (hermine) must apply the same Dockerfile change.
 - `ci-ocr` Docker job is red until #17 (pillow, atanga) is fixed.
-- kegne's GitHub account (`kengnemelvine86-prog`) is not a collaborator yet (or the invite is pending).
 
 ## Log (newest first)
 | Date | Agent | Branch | Done |
 |---|---|---|---|
+| 2026-12-04 | Claude Code | fix/song/ci-auth-npm-cve, chore/song/add-hermine-member | ci-auth red on develop since #20: Trivy CRITICAL CVE-2026-137199 (cross-spawn in node:22-alpine's bundled npm) → PR #23 removes npm from the runtime image. README: badges per member on develop, team table with GitHub handles (from CODEOWNERS), Project status, Authentication contract, frontend features map, spec/CONTRIBUTING links; all relative links checked. Same CVE will hit admin, product, ussd, order, notification, feedback Dockerfiles |
+| 2026-12-04 | Claude Code | chore/song/add-hermine-member | Hermine's GitHub username fixed to `herminejoy123` in CODEOWNERS (was the non-existent `herminejoy13`); she is a collaborator (write) |
+| 2026-12-04 | Claude Code | chore/song/add-hermine-member | `/api/feedback/*` added to the route tables and the gateway smoke test; `hermine` label created; Kegne is now a collaborator; PR opened |
+| 2026-12-04 | Claude Code | chore/song/add-hermine-member | Hermine added, Kegne's part split (CI regex, contributions, new-branch, CODEOWNERS, templates, RatingSheet placeholder, AGENTS/README/SCREENS/CONTRIBUTING, progress files, events flows, `/api/feedback/` gateway route); PR, `hermine` label and Kegne review request still to do by hand (no gh on this machine) |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-gateway-jwt | #3: gateway auth_request + X-User-* + auth rate limit, immediate suspension in /auth/verify, gateway smoke test in CI, route docs |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-login-jwt | FR-A02: refresh_tokens migration, login / refresh (rotation + reuse detection) / logout / verify, JWT + roles guards, 31 new tests, API docs |
 | 2026-11-30 | Claude Code | ci/song/* | Trivy pin fixed (#13, merged); nginx base CVE fix + gateway Trivy scan (#15); Dependabot (#16); labels atanga/kegne/dependencies; issue #17 (pillow CVEs) for atanga; develop merged into FR-A01 branch |
