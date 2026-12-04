@@ -61,12 +61,11 @@ Labels `song` + `feature`/`ci`, assignee Layne237. Milestone "Sprint 1": #1, #2,
 
 ## Blockers
 - `ci-ocr` Docker job is red until #17 (pillow, atanga) is fixed.
-- Hermine (`herminejoy13`) is not a collaborator and has no pending invitation: the leader must invite her
-  (Settings → Collaborators, role Write) before she can push or be assigned.
 
 ## Log (newest first)
 | Date | Agent | Branch | Done |
 |---|---|---|---|
+| 2026-12-04 | Claude Code | chore/song/add-hermine-member | Hermine's GitHub username fixed to `herminejoy123` in CODEOWNERS (was the non-existent `herminejoy13`); she is a collaborator (write) |
 | 2026-12-04 | Claude Code | chore/song/add-hermine-member | `/api/feedback/*` added to the route tables and the gateway smoke test; `hermine` label created; Kegne is now a collaborator; PR opened |
 | 2026-12-04 | Claude Code | chore/song/add-hermine-member | Hermine added, Kegne's part split (CI regex, contributions, new-branch, CODEOWNERS, templates, RatingSheet placeholder, AGENTS/README/SCREENS/CONTRIBUTING, progress files, events flows, `/api/feedback/` gateway route); PR, `hermine` label and Kegne review request still to do by hand (no gh on this machine) |
 | 2026-12-01 | Claude Code | feature/song/FR-A02-gateway-jwt | #3: gateway auth_request + X-User-* + auth rate limit, immediate suspension in /auth/verify, gateway smoke test in CI, route docs |
