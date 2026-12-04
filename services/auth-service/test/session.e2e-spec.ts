@@ -212,6 +212,56 @@ describe('Sessions (e2e)', () => {
         .set('Authorization', 'Bearer not.a.jwt')
         .expect(401);
       expect(invalid.body.error.code).toBe('TOKEN_INVALID');
+      expect(invalid.headers['x-error-code']).toBe('TOKEN_INVALID');
+    });
+
+    it('403 ACCOUNT_SUSPENDED on the next request after a suspension (token still unexpired)', async () => {
+      const user = await verifiedUser();
+      const { accessToken } = await login();
+      const auth = { Authorization: `Bearer ${accessToken}` };
+      await http().get('/auth/verify').set(auth).expect(200);
+
+      user.status = 'SUSPENDED';
+      const res = await http().get('/auth/verify').set(auth).expect(403);
+      expect(res.body.error.code).toBe('ACCOUNT_SUSPENDED');
+      expect(res.headers['x-error-code']).toBe('ACCOUNT_SUSPENDED');
+      expect(res.headers['x-user-id']).toBeUndefined();
+
+      user.status = 'ACTIVE';
+      await http().get('/auth/verify').set(auth).expect(200);
+    });
+
+    it('403 ACCOUNT_NOT_VERIFIED if the account is no longer verified', async () => {
+      const user = await verifiedUser();
+      const { accessToken } = await login();
+      user.verified = false;
+      const res = await http()
+        .get('/auth/verify')
+        .set('Authorization', `Bearer ${accessToken}`)
+        .expect(403);
+      expect(res.body.error.code).toBe('ACCOUNT_NOT_VERIFIED');
+    });
+
+    it('401 TOKEN_INVALID when the user no longer exists', async () => {
+      await verifiedUser();
+      const { accessToken } = await login();
+      t.prisma.users = [];
+      const res = await http()
+        .get('/auth/verify')
+        .set('Authorization', `Bearer ${accessToken}`)
+        .expect(401);
+      expect(res.body.error.code).toBe('TOKEN_INVALID');
+    });
+
+    it('uses the current role from the database, not the one in the token', async () => {
+      const user = await verifiedUser('SELLER');
+      const { accessToken } = await login();
+      user.role = 'ADMIN';
+      const res = await http()
+        .get('/auth/verify')
+        .set('Authorization', `Bearer ${accessToken}`)
+        .expect(200);
+      expect(res.headers['x-user-role']).toBe('ADMIN');
     });
   });
 

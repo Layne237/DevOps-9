@@ -35,6 +35,8 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build image
         run: docker build -t "$IMAGE:ci" services/api-gateway
+      - name: Smoke test (stub upstreams; auth, X-User-* headers, rate limits)
+        run: bash services/api-gateway/test/smoke.sh "$IMAGE:ci"
       - name: Scan image (Trivy, fails on fixable CRITICAL)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
