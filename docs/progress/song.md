@@ -4,14 +4,11 @@ Updated by the AI agent (Claude Code or opencode) or by SONG MARTIN ARIEL EUDES 
 The next session starts by reading this file.
 
 ## Current task
-- Branch `feature/song/FR-A03-profile` (#4): code done and pushed, **PR not opened yet**. The branch is stacked on
-  `feature/song/FR-A02-gateway-jwt` (merged into it, because FR-A03 relies on the guard with immediate suspension). Open the PR only
-  after #20 is merged; otherwise its diff would include the #3 commits.
+- Branch `feature/song/FR-A03-profile` (#4): done, `develop` (with #20) merged in, PR into `develop` open (Closes #4).
   `GET /users/me`, `PATCH /users/me` (fullName, town, language), `GET /users/:id` (public profile without phone). 95 tests, 99.4 % lines.
 
 ## Next steps
-1. When #20 is merged: on `feature/song/FR-A03-profile` run `git merge origin/develop`, push, then
-   `gh pr create --base develop --title "feat(auth): user profile endpoints (FR-A03)"` with "Closes #4".
+1. Get the FR-A03 PR reviewed and merged.
 2. Then `ci/song/postgres-in-ci` (#9): postgres:16 service container in `_node-service.yml`, `prisma migrate deploy` before tests
    (only for services that have a `prisma/` folder).
 3. Then `ci/song/deploy-staging` (#10, needs the `JWT_SECRET` secret in the `staging` environment).
@@ -50,8 +47,8 @@ Rule: when starting a branch that has no commits yet, first run `git merge devel
 |---|---|---|---|
 | `feature/song/FR-A01-register` | register + OTP verification (auth-service) | #1 | done (PR #12 merged) |
 | `feature/song/FR-A02-login-jwt` | login, refresh token, JWT, roles guard (auth-service) | #2 | done (PR #19 merged) |
-| `feature/song/FR-A02-gateway-jwt` | JWT check at the NGINX gateway (auth_request) | #3 | PR open |
-| `feature/song/FR-A03-profile` | GET/PATCH /users/me (auth-service) | #4 | code done, PR after #20 |
+| `feature/song/FR-A02-gateway-jwt` | JWT check at the NGINX gateway (auth_request) | #3 | done (PR #20 merged) |
+| `feature/song/FR-A03-profile` | GET/PATCH /users/me (auth-service) | #4 | PR open |
 | `feature/song/FR-A01-auth-screens` | Onboarding, Login, Sign up, OTP screens (frontend/src/features/auth) | #5 | not started |
 | `feature/song/FR-AD01-admin-users` | list, verify, suspend users (admin-service + screen) | #6 | not started |
 | `feature/song/FR-AD02-admin-dashboard` | stats + dashboard screen | #7 | not started |
