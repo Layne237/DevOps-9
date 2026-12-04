@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
 import { HealthController } from './health/health.controller';
+import { OrdersModule } from './orders/orders.module';
+import { PrismaModule } from './prisma/prisma.module';
 
-// Feature modules for this service are added here (see the service README for the list).
 @Module({
-  imports: [],
+  imports: [PrismaModule, OrdersModule],
   controllers: [HealthController],
   providers: [],
 })

@@ -1,0 +1,81 @@
+// order-service database (order_db). No other service reads this database directly.
+
+generator client {
+  provider      = "prisma-client-js"
+  // native = dev machine / CI runner, linux-musl-openssl-3.0.x = node:22-alpine Docker image
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+}
+
+enum FulfillmentMethod {
+  PICKUP
+  DELIVERY
+}
+
+model Order {
+  id              String               @id @default(uuid()) @db.Uuid
+  buyerId         String               @db.Uuid
+  sellerId        String               @db.Uuid
+  productId       String               @db.Uuid
+  productName     String
+  unit            String
+  quantity        Int
+  unitPriceFcfa   Int
+  totalFcfa       Int
+  status          OrderStatus          @default(PENDING)
+  fulfillment     FulfillmentMethod    @default(PICKUP)
+  pickupTown      String?
+  deliveryAddress String?
+  deliveryPhone   String?
+  note            String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  items           OrderItem[]
+  history         OrderStatusHistory[]
+
+  @@index([buyerId, createdAt])
+  @@index([sellerId, createdAt])
+  @@index([status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id            String @id @default(uuid()) @db.Uuid
+  orderId       String @db.Uuid
+  order         Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId     String @db.Uuid
+  productName   String
+  unit          String
+  quantity      Int
+  unitPriceFcfa Int
+  lineTotalFcfa Int
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+model OrderStatusHistory {
+  id        String       @id @default(uuid()) @db.Uuid
+  orderId   String       @db.Uuid
+  order     Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  from      OrderStatus?
+  to        OrderStatus
+  changedBy String?      @db.Uuid
+  note      String?
+  createdAt DateTime     @default(now())
+
+  @@index([orderId, createdAt])
+  @@map("order_status_history")
+}

@@ -9,14 +9,18 @@
 | Stitch screens | Place order, Order confirmation, My orders (deliveries), Seller dashboard stats (screen still to design) |
 | Events | Publishes order.created, order.status_changed |
 
-## Endpoints to build
+## Endpoints
 - `POST /orders`
 - `GET /orders (buyer or seller view)`
 - `GET /orders/:id`
 - `PATCH /orders/:id/status`
 - `GET /orders/stats/seller`
 
-Every service also exposes `GET /health` and `GET /metrics` (already done).
+Status flow: `PENDING → CONFIRMED → IN_TRANSIT → DELIVERED`, plus `CANCELLED` (see
+`docs/api/order-service.md`). Every service also exposes `GET /health` and `GET /metrics`.
+
+Database: PostgreSQL + Prisma (`prisma/schema.prisma`, migrations in `prisma/migrations/`).
+The container runs `prisma migrate deploy` on start (`npm run start:prod`).
 
 ## Data owned
 Orders, order items, status history. No other service reads this database directly: other services call the API or listen to events.
