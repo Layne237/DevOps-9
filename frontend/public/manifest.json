@@ -63,7 +63,7 @@
     {
       "name": "My Orders",
       "short_name": "Orders",
-      "description": "Track active deliveries and escrow payments",
+      "description": "Track active deliveries and past orders",
       "url": "/orders",
       "icons": [
         {

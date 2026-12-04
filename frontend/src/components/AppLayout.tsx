@@ -1,38 +1,23 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
+import { BottomNav } from './BottomNav';
+import { LanguageToggle } from './LanguageToggle';
 
-const tabs = [
-  { to: '/', label: 'Market' },
-  { to: '/orders', label: 'Orders' },
-  { to: '/sell/dashboard', label: 'Sell' },
-  { to: '/notifications', label: 'Alerts' },
-  { to: '/help', label: 'Help' },
-];
-
-/** Mobile shell: header + content + bottom navigation (owner: KEGNE). */
+/** Mobile shell: header (brand + language) + content + bottom navigation (owner: KEGNE). */
 export function AppLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="flex items-center justify-between border-b border-line bg-surface px-4 py-3">
-        <span className="font-display text-xl font-bold text-primary">AgroLink</span>
-        <span className="rounded-full border border-line px-3 py-1 text-sm">EN | FR</span>
+    <div className="flex min-h-screen flex-col bg-canvas">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-surface/90 pt-[env(safe-area-inset-top)] backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-md items-center justify-between px-4">
+          <span className="font-display text-xl font-bold tracking-tight text-primary">
+            AgroLink
+          </span>
+          <LanguageToggle />
+        </div>
       </header>
-      <main className="flex-1 pb-20">
+      <main className="mx-auto w-full max-w-md flex-1 px-4 pb-24 pt-20">
         <Outlet />
       </main>
-      <nav className="fixed inset-x-0 bottom-0 flex justify-around border-t border-line bg-surface">
-        {tabs.map((t) => (
-          <NavLink
-            key={t.to}
-            to={t.to}
-            end={t.to === '/'}
-            className={({ isActive }) =>
-              `flex min-h-12 min-w-12 items-center px-2 text-sm ${isActive ? 'font-semibold text-primary' : 'text-muted'}`
-            }
-          >
-            {t.label}
-          </NavLink>
-        ))}
-      </nav>
+      <BottomNav />
     </div>
   );
 }

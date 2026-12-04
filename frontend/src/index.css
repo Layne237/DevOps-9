@@ -15,6 +15,35 @@
   --color-success: #2e9e5b;
   --color-danger: #d64545;
 
+  /* Extended Stitch palette (DESIGN.md) used by shared components and screens. */
+  --color-on-surface: #181d1a;
+  --color-on-surface-variant: #404940;
+  --color-outline: #707a6f;
+  --color-outline-variant: #bfc9bd;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f0f5f0;
+  --color-surface-container: #ebefea;
+  --color-surface-container-high: #e5e9e4;
+  --color-surface-container-highest: #dfe4df;
+  --color-surface-variant: #dfe4df;
+  --color-surface-dim: #d7dbd6;
+  --color-surface-bright: #f6fbf5;
+  --color-primary-container: #1e6b3a;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #9ce9ab;
+  --color-primary-fixed: #a6f4b6;
+  --color-primary-fixed-dim: #8bd79b;
+  --color-secondary: #7f5700;
+  --color-secondary-container: #feb316;
+  --color-secondary-fixed: #ffdead;
+  --color-on-secondary-fixed: #281900;
+  --color-on-secondary-fixed-variant: #604100;
+  --color-on-secondary-container: #6a4800;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
   --font-display: 'Epilogue', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
 
