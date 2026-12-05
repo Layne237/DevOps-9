@@ -24,6 +24,7 @@ Reviews, ratings, reports. No other service reads this database directly: other 
 ```bash
 npm install
 cp .env.example .env
+npx prisma migrate dev   # create/update the local database
 npm run dev          # watch mode on port 3006
 npm test             # unit + e2e tests
 npm run lint
