@@ -1,0 +1,64 @@
+// feedback-service database (feedback_db). No other service reads this database directly.
+
+generator client {
+  provider      = "prisma-client-js"
+  // native = dev machine / CI runner, linux-musl-openssl-3.0.x = node:22-alpine Docker image
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// An order that reached "delivered" (filled from the order.status_changed event).
+/// Only the buyer of such an order may leave a review, once.
+model RatableOrder {
+  orderId     String   @id @db.Uuid
+  buyerId     String   @db.Uuid
+  sellerId    String   @db.Uuid
+  deliveredAt DateTime
+  createdAt   DateTime @default(now())
+
+  @@map("ratable_orders")
+}
+
+model Review {
+  id        String   @id @default(uuid()) @db.Uuid
+  /// One review per order
+  orderId   String   @unique @db.Uuid
+  buyerId   String   @db.Uuid
+  sellerId  String   @db.Uuid
+  /// 1 to 5 (validated in the DTO)
+  stars     Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  @@index([sellerId, createdAt])
+  @@map("reviews")
+}
+
+enum ReportTargetType {
+  LISTING
+  REVIEW
+  USER
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+model Report {
+  id         String           @id @default(uuid()) @db.Uuid
+  targetType ReportTargetType
+  targetId   String
+  reason     String
+  reporterId String           @db.Uuid
+  status     ReportStatus     @default(OPEN)
+  createdAt  DateTime         @default(now())
+
+  @@index([status, createdAt])
+  @@map("reports")
+}

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Owner | **KEGNE MELVINE** (`kegne`) |
+| Owner | **HERMINE** (`hermine`) |
 | Port | 3004 |
 | Database | notification_db |
 | Requirements | FR-B03, FR-B06, FR-U02 |
@@ -24,6 +24,7 @@ Notifications, SMS log, support messages. No other service reads this database d
 ```bash
 npm install
 cp .env.example .env
+npx prisma migrate dev   # create/update the local database (needs `docker compose up -d postgres`)
 npm run dev          # watch mode on port 3004
 npm test             # unit + e2e tests
 npm run lint
